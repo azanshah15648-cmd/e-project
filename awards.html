@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Awards & Achievements – Vinegar Food Restaurant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+
+    /* ══════════════════════════════════
+       HERO – AWARDS
+    ══════════════════════════════════ */
+    .awards-hero {
+      position: relative;
+      min-height: 480px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #2c1a00 100%);
+      overflow: hidden;
+      padding: 120px 2rem 80px;
+    }
+    .awards-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(212,172,13,.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(192,57,43,.15) 0%, transparent 60%);
+    }
+    /* floating gold circles */
+    .hero-orb {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,172,13,.25), transparent 70%);
+      animation: floatOrb 6s ease-in-out infinite;
+    }
+    .orb1 { width:320px;height:320px; top:-80px; left:-80px; animation-delay:0s; }
+    .orb2 { width:200px;height:200px; bottom:-60px; right:5%; animation-delay:2s; }
+    .orb3 { width:140px;height:140px; top:30%; right:20%; animation-delay:4s; }
+    @keyframes floatOrb { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+    .awards-hero-content { position:relative; z-index:2; }
+    .awards-hero-content .eyebrow { color:var(--gold); border-color:var(--gold); font-size:.75rem; letter-spacing:4px; }
+    .awards-hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem,5vw,4rem);
+      color: #fff; font-weight:900;
+      margin: 1rem 0 .75rem;
+      text-shadow: 0 2px 30px rgba(212,172,13,.4);
+    }
+    .awards-hero-content h1 span { color: var(--gold); }
+    .awards-hero-content p { color:#bbb; font-size:1.05rem; max-width:580px; margin:0 auto; line-height:1.7; }
+    /* stat pills */
+    .hero-stats {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .h-stat {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(212,172,13,.3);
+      border-radius: 50px;
+      padding: 10px 28px;
+      text-align: center;
+    }
+    .h-stat .hn { font-family:var(--font-display); font-size:1.6rem; font-weight:900; color:var(--gold); line-height:1; }
+    .h-stat .hl { font-size:.72rem; color:#aaa; letter-spacing:1.5px; text-transform:uppercase; margin-top:3px; }
+
+    /* ══════════════════════════════════
+       SECTION TITLES
+    ══════════════════════════════════ */
+    .sec-title {
+      text-align:center; padding: 4rem 2rem 2.5rem;
+    }
+    .sec-title .eyebrow { color:var(--red); border-color:var(--red); }
+    .sec-title h2 {
+      font-family:var(--font-display); font-size:clamp(1.8rem,3.5vw,2.8rem);
+      color:var(--dark); font-weight:900; margin-top:.75rem; position:relative; display:inline-block;
+    }
+    .sec-title h2::after { content:''; display:block; width:60px; height:3px; background:var(--red); margin:.5rem auto 0; }
+    .sec-title p { color:var(--gray); font-size:.95rem; margin-top:.75rem; }
+
+    /* ══════════════════════════════════
+       FEATURED AWARD CARDS (top 3)
+    ══════════════════════════════════ */
+    .featured-awards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2rem;
+      max-width: 1100px; margin: 0 auto; padding: 0 2rem 4rem;
+    }
+    .feat-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 28px rgba(0,0,0,.1);
+      transition: .35s;
+      position: relative;
+    }
+    .feat-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(0,0,0,.15); }
+    .feat-card-img {
+      height: 220px;
+      background-size: cover; background-position: center;
+      position: relative;
+    }
+    .feat-card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.65));
+    }
+    .feat-rank {
+      position: absolute; top:14px; left:14px; z-index:2;
+      background: var(--gold); color:var(--dark);
+      font-weight:900; font-size:.72rem; letter-spacing:1px;
+      padding:4px 14px; border-radius:20px; text-transform:uppercase;
+    }
+    .feat-trophy {
+      position: absolute; bottom:14px; right:14px; z-index:2;
+      font-size:2.4rem; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));
+    }
+    .feat-card-body { padding:1.5rem; }
+    .feat-org { font-size:.75rem; color:var(--red); font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:.4rem; }
+    .feat-card-body h3 { font-family:var(--font-display); font-size:1.3rem; color:var(--dark); margin-bottom:.5rem; }
+    .feat-card-body p { color:var(--gray); font-size:.86rem; line-height:1.7; margin-bottom:1rem; }
+    .feat-meta { display:flex; gap:1rem; font-size:.78rem; color:var(--gray); }
+    .feat-meta span { display:flex; align-items:center; gap:4px; }
+
+    /* ══════════════════════════════════
+       EVENT GALLERY SECTION
+    ══════════════════════════════════ */
+    .events-bg { background: var(--light-gray); }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+      gap: 1.5rem;
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem 4rem;
+    }
+    .event-card {
+      background:#fff; border-radius:14px; overflow:hidden;
+      box-shadow:0 3px 18px rgba(0,0,0,.08); transition:.3s;
+    }
+    .event-card:hover { transform:translateY(-5px); }
+    .event-card-img {
+      height:200px; background-size:cover; background-position:center; position:relative;
+    }
+    .event-year {
+      position:absolute; top:12px; right:12px;
+      background:rgba(0,0,0,.65); color:var(--gold);
+      font-weight:700; font-size:.78rem; padding:4px 12px; border-radius:20px;
+    }
+    .event-city {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(transparent,rgba(0,0,0,.75));
+      color:#fff; padding:.75rem 1rem .5rem;
+      font-size:.82rem; font-weight:600; letter-spacing:.5px;
+    }
+    .event-body { padding:1.25rem; }
+    .event-body h4 { font-family:var(--font-display); font-size:1.1rem; color:var(--dark); margin-bottom:.3rem; }
+    .event-body p { color:var(--gray); font-size:.83rem; line-height:1.65; margin-bottom:.75rem; }
+    .event-tags { display:flex; gap:.4rem; flex-wrap:wrap; }
+    .e-tag { background:var(--light-gray); color:var(--charcoal); font-size:.7rem; font-weight:600; padding:3px 10px; border-radius:20px; }
+    .e-tag.red { background:#fff0f0; color:var(--red); }
+    .e-tag.gold { background:#fff8dc; color:#a07a00; }
+
+    /* ══════════════════════════════════
+       ACHIEVEMENTS TIMELINE
+    ══════════════════════════════════ */
+    .timeline-wrap { max-width:900px; margin:0 auto; padding:0 2rem 5rem; }
+    .timeline { position:relative; }
+    .timeline::before {
+      content:''; position:absolute; left:50%; top:0; bottom:0;
+      width:3px; background:linear-gradient(to bottom,var(--gold),var(--red));
+      transform:translateX(-50%);
+    }
+    .tl-item { display:flex; gap:2rem; margin-bottom:3rem; align-items:flex-start; }
+    .tl-item:nth-child(even) { flex-direction:row-reverse; }
+    .tl-content {
+      flex:1; background:#fff; border-radius:12px; padding:1.5rem;
+      box-shadow:0 3px 18px rgba(0,0,0,.08); position:relative;
+      border-top:3px solid var(--gold);
+      transition:.3s;
+    }
+    .tl-content:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,.12); }
+    .tl-dot {
+      width:50px; height:50px; border-radius:50%;
+      background:linear-gradient(135deg,var(--gold),#e6c20e);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; flex-shrink:0;
+      box-shadow:0 4px 16px rgba(212,172,13,.4);
+      margin-top:8px; z-index:1;
+    }
+    .tl-year { font-size:.72rem; font-weight:700; color:var(--red); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:.4rem; }
+    .tl-content h4 { font-family:var(--font-display); font-size:1.15rem; color:var(--dark); margin-bottom:.4rem; }
+    .tl-content p { color:var(--gray); font-size:.85rem; line-height:1.7; }
+
+    /* ══════════════════════════════════
+       ALL AWARDS GRID (small cards)
+    ══════════════════════════════════ */
+    .all-awards-bg { background:var(--dark); padding:5rem 2rem; }
+    .all-awards-bg .sec-title h2 { color:#fff; }
+    .all-awards-bg .sec-title h2::after { background:var(--gold); }
+    .all-awards-bg .sec-title p { color:#aaa; }
+    .all-awards-bg .eyebrow { color:var(--gold); border-color:var(--gold); }
+    .small-awards-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:1.25rem; max-width:1200px; margin:0 auto;
+    }
+    .sm-award {
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(212,172,13,.2);
+      border-radius:12px; padding:1.5rem;
+      transition:.3s; display:flex; gap:1rem; align-items:flex-start;
+    }
+    .sm-award:hover { background:rgba(212,172,13,.08); border-color:var(--gold); transform:translateY(-3px); }
+    .sm-icon { font-size:2rem; flex-shrink:0; }
+    .sm-info {}
+    .sm-info h5 { font-family:var(--font-display); font-size:1rem; color:#fff; margin-bottom:.3rem; }
+    .sm-info p { font-size:.8rem; color:#aaa; line-height:1.6; }
+    .sm-info .sm-year { font-size:.7rem; color:var(--gold); font-weight:700; margin-top:.4rem; letter-spacing:1px; }
+
+    /* ══════════════════════════════════
+       PRESS MENTIONS
+    ══════════════════════════════════ */
+    .press-strip {
+      background:var(--offwhite);
+      padding:3rem 2rem;
+      text-align:center;
+      border-top:1px solid #e0ddd8;
+      border-bottom:1px solid #e0ddd8;
+    }
+    .press-strip p { color:var(--gray); font-size:.82rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:1.5rem; font-weight:600; }
+    .press-logos { display:flex; gap:2.5rem; justify-content:center; flex-wrap:wrap; align-items:center; }
+    .press-logo {
+      background:#fff; border:1px solid #e0ddd8; border-radius:8px;
+      padding:.75rem 1.5rem; font-family:var(--font-display);
+      font-size:.95rem; font-weight:700; color:var(--charcoal);
+      letter-spacing:.5px; transition:.3s;
+    }
+    .press-logo:hover { border-color:var(--gold); color:var(--gold); }
+
+    /* ══════════════════════════════════
+       CTA STRIP
+    ══════════════════════════════════ */
+    .awards-cta {
+      background:linear-gradient(135deg,var(--red),#8B0000);
+      padding:4rem 2rem; text-align:center;
+    }
+    .awards-cta h2 { font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.4rem); color:#fff; margin-bottom:.75rem; }
+    .awards-cta p { color:rgba(255,255,255,.8); font-size:.95rem; margin-bottom:2rem; }
+    .awards-cta .btn-primary { background:#fff; color:var(--red); border-color:#fff; font-weight:700; }
+    .awards-cta .btn-primary:hover { background:transparent; color:#fff; }
+    .awards-cta .btn-outline { border-color:#fff; color:#fff; margin-left:1rem; }
+    .awards-cta .btn-outline:hover { background:#fff; color:var(--red); }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media(max-width:900px){
+      .featured-awards { grid-template-columns:1fr; }
+      .timeline::before { left:24px; }
+      .tl-item,.tl-item:nth-child(even) { flex-direction:row; }
+      .tl-dot { width:40px; height:40px; font-size:1.1rem; }
+    }
+    @media(max-width:600px){
+      .events-grid { grid-template-columns:1fr; }
+      .hero-stats { gap:.75rem; }
+      .awards-cta .btn-outline { margin-left:0; margin-top:.75rem; display:block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">🍽 Vinegar</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="meals.html">Meals</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="awards.html" class="active">Awards</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="payment.html" style="color:var(--gold);font-weight:700;">🛒 Order Now</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <div class="awards-hero">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+    <div class="awards-hero-content">
+      <span class="eyebrow">Recognition & Excellence</span>
+      <h1>Our <span>Awards</span> &amp;<br>Achievements</h1>
+      <p>From local recognition to international prestige — Vinegar Restaurant has been honoured at events, expos, and culinary festivals across Pakistan and beyond.</p>
+      <div class="hero-stats">
+        <div class="h-stat"><div class="hn" id="cnt-awards">0</div><div class="hl">Awards Won</div></div>
+        <div class="h-stat"><div class="hn" id="cnt-events">0</div><div class="hl">Events Catered</div></div>
+        <div class="h-stat"><div class="hn" id="cnt-years">0</div><div class="hl">Years of Excellence</div></div>
+        <div class="h-stat"><div class="hn" id="cnt-cities">0</div><div class="hl">Cities Recognized</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FEATURED AWARDS ══ -->
+  <div class="sec-title">
+    <span class="eyebrow">Top Honours</span>
+    <h2>Biggest Awards</h2>
+    <p>The most prestigious recognitions Vinegar has received from top national and international bodies.</p>
+  </div>
+  <div class="featured-awards">
+
+    <div class="feat-card">
+      <div class="feat-card-img" style="background-image:url('https://images.unsplash.com/photo-1567521464027-f127ff144326?w=700')">
+        <span class="feat-rank">🥇 #1 Nationally</span>
+        <span class="feat-trophy">🏆</span>
+      </div>
+      <div class="feat-card-body">
+        <div class="feat-org">National Food Council of Pakistan</div>
+        <h3>Best Restaurant Award 2023</h3>
+        <p>Vinegar was unanimously voted the best full-service dining restaurant in Pakistan, beating 400+ nominees across all provinces. Award presented at the Grand Hotel Islamabad.</p>
+        <div class="feat-meta">
+          <span>📍 Islamabad</span>
+          <span>📅 December 2023</span>
+          <span>👥 500+ Attendees</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-card-img" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700')">
+        <span class="feat-rank">⭐ International</span>
+        <span class="feat-trophy">🌟</span>
+      </div>
+      <div class="feat-card-body">
+        <div class="feat-org">Asian Culinary Federation – Dubai</div>
+        <h3>Asian Food Excellence Award 2023</h3>
+        <p>Awarded at the Asian Culinary Expo in Dubai for outstanding representation of South Asian cuisine on an international stage. Only Pakistani restaurant to win this year.</p>
+        <div class="feat-meta">
+          <span>📍 Dubai, UAE</span>
+          <span>📅 October 2023</span>
+          <span>🌍 32 Countries</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-card-img" style="background-image:url('https://images.unsplash.com/photo-1551218808-94e220e084d2?w=700')">
+        <span class="feat-rank">🏅 Customer Choice</span>
+        <span class="feat-trophy">🥇</span>
+      </div>
+      <div class="feat-card-body">
+        <div class="feat-org">Pakistan Consumer Survey 2022</div>
+        <h3>Customer Choice Award 2022</h3>
+        <p>Voted #1 restaurant by over 1.2 million customers nationwide in an independent consumer survey. Winning in all 3 categories: Food Quality, Service & Ambience.</p>
+        <div class="feat-meta">
+          <span>📍 Karachi</span>
+          <span>📅 March 2022</span>
+          <span>🗳️ 1.2M Votes</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ EVENT GALLERY ══ -->
+  <div class="events-bg">
+    <div class="sec-title" style="padding-bottom:1.5rem;">
+      <span class="eyebrow">Event Moments</span>
+      <h2>Award Events & Functions</h2>
+      <p>From elegant banquets to grand food expos — here are the events where Vinegar was recognised.</p>
+    </div>
+    <div class="events-grid">
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700')">
+          <span class="event-year">2024</span>
+          <div class="event-city">📍 Lahore Food Festival – Punjab Expo Centre</div>
+        </div>
+        <div class="event-body">
+          <h4>Lahore Food Festival 2024</h4>
+          <p>Vinegar won the "Grand Chef Trophy" at Punjab's biggest annual food festival, beating 120 restaurants from across Punjab. Our BBQ Platter was declared the best dish of the festival.</p>
+          <div class="event-tags">
+            <span class="e-tag red">Grand Trophy</span>
+            <span class="e-tag gold">Best Dish Award</span>
+            <span class="e-tag">120 Competitors</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=700')">
+          <span class="event-year">2023</span>
+          <div class="event-city">📍 Karachi International Hotel & Restaurant Expo</div>
+        </div>
+        <div class="event-body">
+          <h4>K-HIRE Expo 2023</h4>
+          <p>At the most prestigious hospitality expo in Karachi, Vinegar was awarded the "Innovation in Dining" trophy for introducing Pakistan's first AI-powered digital menu and contactless ordering system.</p>
+          <div class="event-tags">
+            <span class="e-tag red">Innovation Award</span>
+            <span class="e-tag gold">Tech in Food</span>
+            <span class="e-tag">Karachi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700')">
+          <span class="event-year">2023</span>
+          <div class="event-city">📍 Islamabad Convention Centre – National Gala</div>
+        </div>
+        <div class="event-body">
+          <h4>National Culinary Gala 2023</h4>
+          <p>A black-tie culinary gala attended by the Prime Minister and top business leaders. Vinegar received the "Restaurant of the Decade" award for consistent excellence from 2013 to 2023.</p>
+          <div class="event-tags">
+            <span class="e-tag red">Restaurant of Decade</span>
+            <span class="e-tag">Black-Tie Gala</span>
+            <span class="e-tag gold">PM Attended</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=700')">
+          <span class="event-year">2023</span>
+          <div class="event-city">📍 World Food Summit – Dubai, UAE</div>
+        </div>
+        <div class="event-body">
+          <h4>World Food Summit Dubai 2023</h4>
+          <p>Representing Pakistan at the World Food Summit, Vinegar's head chef cooked live for 800 international guests. Won "South Asian Cuisine Ambassador" award — a first for Pakistan.</p>
+          <div class="event-tags">
+            <span class="e-tag red">International</span>
+            <span class="e-tag gold">South Asian Ambassador</span>
+            <span class="e-tag">Dubai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700')">
+          <span class="event-year">2022</span>
+          <div class="event-city">📍 Pearl Continental Karachi – Corporate Dinner</div>
+        </div>
+        <div class="event-body">
+          <h4>Corporate Elite Catering 2022</h4>
+          <p>Catered an exclusive 1,200-person corporate gala for Pakistan's top 50 companies. Received a standing ovation and a special "Excellence in Catering" plaque from the event organisers.</p>
+          <div class="event-tags">
+            <span class="e-tag gold">Catering Excellence</span>
+            <span class="e-tag">1,200 Guests</span>
+            <span class="e-tag">Karachi</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1478146059778-26028b07395a?w=700')">
+          <span class="event-year">2022</span>
+          <div class="event-city">📍 Faisalabad Chamber of Commerce – Annual Awards</div>
+        </div>
+        <div class="event-body">
+          <h4>FCC Business Excellence 2022</h4>
+          <p>Recognised by the Faisalabad Chamber of Commerce as the "Best Food Business in Punjab" for contributing to the local economy, employing 400+ locals and maintaining top food standards.</p>
+          <div class="event-tags">
+            <span class="e-tag red">Best Food Business</span>
+            <span class="e-tag">Punjab</span>
+            <span class="e-tag gold">Economic Impact</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=700')">
+          <span class="event-year">2021</span>
+          <div class="event-city">📍 Peshawar Grand Hall – KPK Food Awards</div>
+        </div>
+        <div class="event-body">
+          <h4>KPK Best Restaurant 2021</h4>
+          <p>Vinegar's Peshawar branch was awarded best restaurant in KPK for its authentic Peshwari dishes and community service during Ramadan, providing 10,000+ free meals to underprivileged families.</p>
+          <div class="event-tags">
+            <span class="e-tag red">Best in KPK</span>
+            <span class="e-tag gold">Community Service</span>
+            <span class="e-tag">Peshawar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=700')">
+          <span class="event-year">2020</span>
+          <div class="event-city">📍 Bahria Town Islamabad – Weddings & Events Expo</div>
+        </div>
+        <div class="event-body">
+          <h4>Wedding Caterer of the Year 2020</h4>
+          <p>At Pakistan's premier wedding expo, Vinegar was crowned the #1 wedding caterer for delivering flawless service at 200+ weddings in 2019–2020, with a 99.1% client satisfaction rate.</p>
+          <div class="event-tags">
+            <span class="e-tag red">Wedding Caterer #1</span>
+            <span class="e-tag gold">99.1% Satisfaction</span>
+            <span class="e-tag">200+ Weddings</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card">
+        <div class="event-card-img" style="background-image:url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=700')">
+          <span class="event-year">2019</span>
+          <div class="event-city">📍 Karachi Arts Council – Heritage Food Festival</div>
+        </div>
+        <div class="event-body">
+          <h4>Heritage Food Festival 2019</h4>
+          <p>Won the "Cultural Cuisine Preservation Award" at the Karachi Heritage Food Festival for reviving 12 traditional Pakistani recipes that were on the verge of being forgotten.</p>
+          <div class="event-tags">
+            <span class="e-tag red">Heritage Award</span>
+            <span class="e-tag gold">Cultural Preservation</span>
+            <span class="e-tag">12 Recipes Revived</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ TIMELINE ══ -->
+  <div class="sec-title">
+    <span class="eyebrow">Our Journey</span>
+    <h2>Achievement Timeline</h2>
+    <p>A decade of milestones, growth, and recognition.</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot">🏆</div>
+        <div class="tl-content">
+          <div class="tl-year">2024</div>
+          <h4>Grand Chef Trophy – Lahore Food Festival</h4>
+          <p>Won the highest honour at Punjab's biggest food festival, defeating 120 competing restaurants. Our BBQ Platter and Chicken Karahi were the star dishes of the event.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🌍</div>
+        <div class="tl-content">
+          <div class="tl-year">2023</div>
+          <h4>International Recognition – Dubai, UAE</h4>
+          <p>Became the first Pakistani restaurant to win the Asian Culinary Federation's "South Asian Cuisine Ambassador" title at the World Food Summit in Dubai, representing all of Pakistan.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🎖️</div>
+        <div class="tl-content">
+          <div class="tl-year">2023</div>
+          <h4>Restaurant of the Decade – National Gala</h4>
+          <p>Awarded at the National Culinary Gala in Islamabad, attended by government ministers and top business leaders. Recognised for 10 years of uninterrupted excellence in dining.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">⭐</div>
+        <div class="tl-content">
+          <div class="tl-year">2022</div>
+          <h4>Customer Choice Award – 1.2 Million Votes</h4>
+          <p>In Pakistan's largest ever restaurant survey, 1.2 million customers voted Vinegar #1 across all three categories: Food Quality, Service Excellence, and Overall Ambience.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">👨‍🍳</div>
+        <div class="tl-content">
+          <div class="tl-year">2021</div>
+          <h4>Chef of the Year + KPK Regional Award</h4>
+          <p>Head Chef Imran Qureshi was named Chef of the Year by the Pakistan Culinary Institute. Simultaneously, our Peshawar branch won Best Restaurant in KPK for food quality and community service.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">💍</div>
+        <div class="tl-content">
+          <div class="tl-year">2020</div>
+          <h4>Wedding Caterer of the Year – Nationwide</h4>
+          <p>Recognised as Pakistan's best wedding caterer after delivering seamless service at 200+ weddings across Karachi, Lahore, and Islamabad with a 99.1% client satisfaction score.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🎗️</div>
+        <div class="tl-content">
+          <div class="tl-year">2019</div>
+          <h4>Heritage Cuisine Preservation Award</h4>
+          <p>Won at the Karachi Arts Council Heritage Food Festival for reviving 12 near-forgotten traditional Pakistani recipes and introducing them to a new generation of food lovers.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🚀</div>
+        <div class="tl-content">
+          <div class="tl-year">2015</div>
+          <h4>Fastest Growing Restaurant Chain – Pakistan</h4>
+          <p>Featured in Business Pakistan Magazine as the fastest-growing restaurant chain, expanding from 3 to 50 branches in just 5 years while maintaining consistent food quality.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot">🌱</div>
+        <div class="tl-content">
+          <div class="tl-year">2013</div>
+          <h4>Founded — First Branch, Karachi</h4>
+          <p>Vinegar Restaurant was born in Saddar, Karachi with a single branch, a team of 8, and a dream to make authentic Pakistani food a premium dining experience. The rest is history.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ ALL AWARDS GRID ══ -->
+  <div class="all-awards-bg">
+    <div class="sec-title">
+      <span class="eyebrow" style="color:var(--gold);border-color:var(--gold);">Complete List</span>
+      <h2 style="color:#fff;">All Awards & Certifications</h2>
+      <p style="color:#aaa;">Every recognition, certification, and honour we've earned over the years.</p>
+    </div>
+    <div class="small-awards-grid" style="max-width:1200px;margin:0 auto;padding:0 2rem;">
+      <div class="sm-award"><div class="sm-icon">🏆</div><div class="sm-info"><h5>Best Restaurant 2023</h5><p>National Food Council of Pakistan</p><div class="sm-year">📍 Islamabad • 2023</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🌍</div><div class="sm-info"><h5>Asian Food Excellence</h5><p>Asian Culinary Federation – Dubai Expo</p><div class="sm-year">📍 Dubai, UAE • 2023</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🥇</div><div class="sm-info"><h5>Customer Choice #1</h5><p>Pakistan Consumer Survey – 1.2M voters</p><div class="sm-year">📍 Nationwide • 2022</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🎖️</div><div class="sm-info"><h5>Platinum Hygiene Rating</h5><p>Pakistan Health & Safety Authority</p><div class="sm-year">📍 All Branches • 2022</div></div></div>
+      <div class="sm-award"><div class="sm-icon">👨‍🍳</div><div class="sm-info"><h5>Chef of the Year</h5><p>Pakistan Culinary Institute – Chef Imran Qureshi</p><div class="sm-year">📍 Lahore • 2021</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🎪</div><div class="sm-info"><h5>Grand Chef Trophy</h5><p>Lahore Food Festival – Punjab Expo Centre</p><div class="sm-year">📍 Lahore • 2024</div></div></div>
+      <div class="sm-award"><div class="sm-icon">💡</div><div class="sm-info"><h5>Innovation in Dining</h5><p>K-HIRE Expo – AI Menu & Digital Ordering</p><div class="sm-year">📍 Karachi • 2023</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🎗️</div><div class="sm-info"><h5>Restaurant of the Decade</h5><p>National Culinary Gala – Islamabad Convention</p><div class="sm-year">📍 Islamabad • 2023</div></div></div>
+      <div class="sm-award"><div class="sm-icon">💍</div><div class="sm-info"><h5>Wedding Caterer #1</h5><p>Pakistan Wedding Expo – 200+ weddings</p><div class="sm-year">📍 Nationwide • 2020</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🌿</div><div class="sm-info"><h5>Heritage Cuisine Award</h5><p>Karachi Arts Council Heritage Food Festival</p><div class="sm-year">📍 Karachi • 2019</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🏅</div><div class="sm-info"><h5>Best in Punjab</h5><p>Faisalabad Chamber of Commerce Business Awards</p><div class="sm-year">📍 Faisalabad • 2022</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🕌</div><div class="sm-info"><h5>Best in KPK</h5><p>KPK Food Awards – Community Service Excellence</p><div class="sm-year">📍 Peshawar • 2021</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🤝</div><div class="sm-info"><h5>Corporate Catering Excellence</h5><p>Pearl Continental – Corporate Elite Gala</p><div class="sm-year">📍 Karachi • 2022</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🚀</div><div class="sm-info"><h5>Fastest Growing Chain</h5><p>Business Pakistan Magazine – 3 to 50 branches</p><div class="sm-year">📍 Pakistan • 2015</div></div></div>
+      <div class="sm-award"><div class="sm-icon">🌐</div><div class="sm-info"><h5>South Asian Cuisine Ambassador</h5><p>World Food Summit – First Pakistani winner</p><div class="sm-year">📍 Dubai • 2023</div></div></div>
+      <div class="sm-award"><div class="sm-icon">📺</div><div class="sm-info"><h5>Best on TV Food Show</h5><p>Pakistan Kitchen Champions – Season 4 Winner</p><div class="sm-year">📍 GEO TV • 2022</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ PRESS MENTIONS ══ -->
+  <div class="press-strip">
+    <p>As Featured In</p>
+    <div class="press-logos">
+      <div class="press-logo">Dawn News</div>
+      <div class="press-logo">Geo TV</div>
+      <div class="press-logo">ARY Digital</div>
+      <div class="press-logo">Business Recorder</div>
+      <div class="press-logo">Pakistan Today</div>
+      <div class="press-logo">Samaa TV</div>
+    </div>
+  </div>
+
+  <!-- ══ CTA ══ -->
+  <div class="awards-cta">
+    <h2>Experience Award-Winning Food Today</h2>
+    <p>Taste the dishes that won Pakistan's most prestigious culinary honours. Visit us or order online.</p>
+    <a href="meals.html" class="btn-primary">Browse Our Menu</a>
+    <a href="payment.html" class="btn-outline">Order Online →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-brand">🍽 Vinegar</div><p>A modern dining experience with timeless flavors. Award-winning since 2013.</p></div>
+      <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="meals.html">Meals</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="catering.html">Catering</a></li><li><a href="awards.html">Awards</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📍 123 Food Street, Karachi</p><p>📞 +92-300-1234567</p><p>✉️ info@vinegar.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Vinegar Food Restaurant. All rights reserved. | <a href="sitemap.html">Sitemap</a></p></div>
+  </footer>
+
+<script>
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+/* ── Counter Animation ── */
+function animateCount(id, target, suffix){
+  const el = document.getElementById(id);
+  let current = 0;
+  const step = Math.ceil(target / 60);
+  const timer = setInterval(()=>{
+    current = Math.min(current + step, target);
+    el.textContent = current + (suffix||'');
+    if(current >= target) clearInterval(timer);
+  }, 28);
+}
+
+/* Start animation when hero is visible */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateCount('cnt-awards', 24, '+');
+      animateCount('cnt-events', 500, '+');
+      animateCount('cnt-years',  11, '');
+      animateCount('cnt-cities', 8, '');
+      observer.disconnect();
+    }
+  });
+},{threshold:0.3});
+observer.observe(document.querySelector('.awards-hero'));
+
+/* Scroll reveal */
+const cards = document.querySelectorAll('.feat-card, .event-card, .tl-content, .sm-award');
+const revealObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+    }
+  });
+},{threshold:0.1});
+cards.forEach(c=>{
+  c.style.opacity='0';
+  c.style.transform='translateY(24px)';
+  c.style.transition='opacity .5s ease, transform .5s ease';
+  revealObs.observe(c);
+});
+</script>
+</body>
+</html>

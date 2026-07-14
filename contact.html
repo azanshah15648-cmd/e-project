@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – Vinegar Food Restaurant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    .form-group { position: relative; margin-bottom: 1.4rem; }
+    .form-group input.error,
+    .form-group textarea.error { border-color: #e74c3c !important; background:#fff8f8; }
+    .form-group input.valid,
+    .form-group textarea.valid { border-color: #27ae60 !important; background:#f8fff8; }
+    .err-msg { display:none; color:#e74c3c; font-size:.77rem; font-weight:600;
+      margin-top:4px; padding:3px 8px; background:#fff0f0; border-radius:4px; border-left:3px solid #e74c3c; }
+    .err-msg.show { display:block; }
+    .ok-txt { display:none; color:#27ae60; font-size:.77rem; font-weight:600; margin-top:3px; }
+    .ok-txt.show { display:block; }
+    .field-icon { position:absolute; right:14px; top:40px; font-size:.95rem; pointer-events:none; }
+    .contact-success {
+      display:none; background:linear-gradient(135deg,#1e7e34,#27ae60);
+      color:#fff; padding:1.5rem 2rem; border-radius:12px; text-align:center; margin-top:1rem;
+    }
+    .contact-success h4 { font-size:1.1rem; margin-bottom:.4rem; }
+    .contact-success p  { font-size:.88rem; opacity:.9; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">🍽 Vinegar</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="meals.html">Meals</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="awards.html">Awards</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <div class="page-hero">
+    <span class="eyebrow">Get in Touch</span>
+    <h1>Contact Us</h1>
+    <p>Visit us, call us, or drop us a message anytime</p>
+  </div>
+
+  <div class="contact-grid">
+    <!-- LEFT: Info -->
+    <div class="contact-info">
+      <h2>We'd Love to Hear from You</h2>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-text">
+          <strong>Main Address</strong>
+          <span>123 Food Street, Saddar, Karachi, Pakistan</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-text">
+          <strong>Phone</strong>
+          <span>+92-300-1234567 | +92-21-3456789</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-text">
+          <strong>Email</strong>
+          <span>info@vinegar.com | catering@vinegar.com</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-text">
+          <strong>Hours</strong>
+          <span>Mon–Sun: 11:00 AM – 11:00 PM</span>
+        </div>
+      </div>
+      <div class="branch-list">
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem;">Branch Locations</h3>
+        <div class="branch-item"><h4>🏪 Karachi – Main Branch</h4><p>123 Food Street, Saddar, Karachi | Tel: 021-3456789</p></div>
+        <div class="branch-item"><h4>🏪 Lahore – Defence Branch</h4><p>45 MM Alam Road, DHA Lahore | Tel: 042-1234567</p></div>
+        <div class="branch-item"><h4>🏪 Islamabad – F-7 Branch</h4><p>Street 12, F-7 Markaz, Islamabad | Tel: 051-9876543</p></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Form -->
+    <div>
+      <div style="background:#1A1A1A;border-radius:12px;height:300px;display:flex;align-items:center;justify-content:center;color:#D4AC0D;font-size:1.2rem;font-family:'Playfair Display',serif;margin-bottom:1.5rem;">
+        📍 Map — 1000+ Locations Nationwide
+      </div>
+
+      <div style="background:white;border-radius:12px;padding:2rem;box-shadow:0 2px 16px rgba(0,0,0,.07);">
+        <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;color:#C0392B;">Send a Message</h3>
+
+        <div id="contactForm">
+          <!-- Name -->
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="c_name" placeholder="Enter your full name (letters only)" autocomplete="off"/>
+            <span class="field-icon" id="cfi_name"></span>
+            <div class="err-msg" id="ce_name"></div>
+            <div class="ok-txt" id="cok_name">✔ Name looks good!</div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="text" id="c_email" placeholder="name@domain.com" autocomplete="off"/>
+            <span class="field-icon" id="cfi_email"></span>
+            <div class="err-msg" id="ce_email"></div>
+            <div class="ok-txt" id="cok_email">✔ Valid email address!</div>
+          </div>
+
+          <!-- Phone (optional) -->
+          <div class="form-group">
+            <label>Phone <span style="color:var(--gray);font-weight:400">(Optional)</span></label>
+            <input type="text" id="c_phone" placeholder="0300-1234567 (numbers only)" autocomplete="off"/>
+            <span class="field-icon" id="cfi_phone"></span>
+            <div class="err-msg" id="ce_phone"></div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea id="c_msg" placeholder="How can we help you? (at least 10 characters)"></textarea>
+            <span class="field-icon" id="cfi_msg"></span>
+            <div class="err-msg" id="ce_msg"></div>
+          </div>
+
+          <button class="submit-btn" onclick="submitContact()">Send Message 📤</button>
+        </div>
+
+        <!-- Success -->
+        <div class="contact-success" id="contactSuccess">
+          <div style="font-size:2rem;margin-bottom:.5rem;">✅</div>
+          <h4>Message Sent Successfully!</h4>
+          <p>Thank you! We'll reply to your email within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-brand">🍽 Vinegar</div><p>A modern dining experience with timeless flavors.</p></div>
+      <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="meals.html">Meals</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="catering.html">Catering</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📍 123 Food Street, Karachi</p><p>📞 +92-300-1234567</p><p>✉️ info@vinegar.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Vinegar Food Restaurant. All rights reserved. | <a href="sitemap.html">Sitemap</a></p></div>
+  </footer>
+
+<script>
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+/* helpers */
+function cShowErr(id,msg){ const e=document.getElementById(id);e.textContent=msg;e.classList.add('show'); }
+function cHideErr(id){ document.getElementById(id).classList.remove('show'); }
+function cMarkOk(inp,ok,icon){
+  document.getElementById(inp).classList.remove('error');document.getElementById(inp).classList.add('valid');
+  if(ok){document.getElementById(ok).classList.add('show');}
+  if(icon){document.getElementById(icon).textContent='✅';}
+}
+function cMarkBad(inp,err,msg,icon){
+  document.getElementById(inp).classList.add('error');document.getElementById(inp).classList.remove('valid');
+  cShowErr(err,msg);
+  if(icon){document.getElementById(icon).textContent='❌';}
+  const ok=err.replace('ce_','cok_');const oel=document.getElementById(ok);if(oel)oel.classList.remove('show');
+}
+
+/* validators */
+function vCName(){
+  const v=document.getElementById('c_name').value.trim();
+  if(!v){cMarkBad('c_name','ce_name','❌ Name is required.','cfi_name');return false;}
+  if(/\d/.test(v)){cMarkBad('c_name','ce_name','❌ Name cannot contain numbers. Please use letters only.','cfi_name');return false;}
+  if(!/^[A-Za-z\s\.\-\']{2,60}$/.test(v)){cMarkBad('c_name','ce_name','❌ Enter a valid name (letters, 2–60 characters).','cfi_name');return false;}
+  cHideErr('ce_name');cMarkOk('c_name','cok_name','cfi_name');return true;
+}
+function vCEmail(){
+  const v=document.getElementById('c_email').value.trim();
+  if(!v){cMarkBad('c_email','ce_email','❌ Email address is required.','cfi_email');return false;}
+  if(/^\d+$/.test(v)){cMarkBad('c_email','ce_email','❌ That is a number, not an email. Example: name@email.com','cfi_email');return false;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){cMarkBad('c_email','ce_email','❌ Invalid email format. Use: name@domain.com','cfi_email');return false;}
+  cHideErr('ce_email');cMarkOk('c_email','cok_email','cfi_email');return true;
+}
+function vCPhone(){
+  const v=document.getElementById('c_phone').value.trim();
+  if(!v)return true;
+  if(/[a-zA-Z]/.test(v)){cMarkBad('c_phone','ce_phone','❌ Phone cannot contain letters. Enter numbers only.','cfi_phone');return false;}
+  const d=v.replace(/[\s\-\+\(\)]/g,'');
+  if(d.length<10||d.length>13){cMarkBad('c_phone','ce_phone','❌ Enter a valid phone (10–13 digits).','cfi_phone');return false;}
+  cHideErr('ce_phone');document.getElementById('cfi_phone').textContent='✅';return true;
+}
+function vCMsg(){
+  const v=document.getElementById('c_msg').value.trim();
+  if(!v){cMarkBad('c_msg','ce_msg','❌ Message is required.','cfi_msg');return false;}
+  if(v.length<10){cMarkBad('c_msg','ce_msg','❌ Message too short. Write at least 10 characters.','cfi_msg');return false;}
+  cHideErr('ce_msg');cMarkOk('c_msg',null,'cfi_msg');return true;
+}
+
+/* live validation */
+document.getElementById('c_name').addEventListener('blur',vCName);
+document.getElementById('c_email').addEventListener('blur',vCEmail);
+document.getElementById('c_phone').addEventListener('blur',vCPhone);
+document.getElementById('c_msg').addEventListener('blur',vCMsg);
+
+['c_name','c_email','c_phone','c_msg'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',function(){
+    this.classList.remove('error','valid');
+    const k=id.replace('c_','');
+    cHideErr('ce_'+k);
+    const oel=document.getElementById('cok_'+k);if(oel)oel.classList.remove('show');
+    const fi=document.getElementById('cfi_'+k);if(fi)fi.textContent='';
+  });
+});
+
+function submitContact(){
+  const ok=[vCName(),vCEmail(),vCPhone(),vCMsg()];
+  if(ok.every(Boolean)){
+    document.getElementById('contactForm').style.display='none';
+    document.getElementById('contactSuccess').style.display='block';
+  } else {
+    const fe=document.querySelector('.err-msg.show');
+    if(fe)fe.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+</script>
+</body>
+</html>

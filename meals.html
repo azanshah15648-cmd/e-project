@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meals – Vinegar Food Restaurant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── CATEGORY NAV ── */
+    .category-nav { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .cat-btn { padding:8px 22px; border:2px solid var(--red); color:var(--red); border-radius:30px; font-size:.88rem; font-weight:600; cursor:pointer; background:transparent; transition:.3s; }
+    .cat-btn.active,.cat-btn:hover { background:var(--red); color:#fff; }
+
+    /* ── MEAL CARDS GRID ── */
+    .menu-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:1.4rem; }
+    .menu-card { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 14px rgba(0,0,0,.07); transition:.3s; cursor:pointer; }
+    .menu-card:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(0,0,0,.13); }
+    .menu-card-img { height:190px; background-size:cover; background-position:center; position:relative; }
+    .meal-badge { position:absolute; top:10px; left:10px; background:var(--red); color:#fff; font-size:.68rem; font-weight:700; padding:3px 10px; border-radius:20px; letter-spacing:.5px; }
+    .menu-card-body { padding:1.1rem; }
+    .menu-card-body h3 { font-family:var(--font-display); font-size:1.05rem; margin-bottom:.3rem; color:var(--dark); }
+    .menu-card-body p { color:var(--gray); font-size:.82rem; margin-bottom:.7rem; line-height:1.5; }
+    .card-footer { display:flex; align-items:center; justify-content:space-between; }
+    .price { color:var(--red); font-weight:700; font-size:1rem; }
+    .add-cart-btn { background:var(--red); color:#fff; border:none; border-radius:7px; padding:6px 14px; font-size:.8rem; font-weight:600; cursor:pointer; transition:.3s; }
+    .add-cart-btn:hover { background:#a93226; }
+    .added-ctrl { display:flex; align-items:center; gap:5px; }
+    .added-ctrl button { width:26px; height:26px; border-radius:50%; border:2px solid var(--red); background:transparent; color:var(--red); font-size:1rem; font-weight:700; cursor:pointer; transition:.3s; line-height:1; }
+    .added-ctrl button:hover { background:var(--red); color:#fff; }
+    .added-ctrl span { font-weight:700; font-size:.9rem; min-width:18px; text-align:center; }
+
+    /* ── POPUP MODAL ── */
+    .popup-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:2000; align-items:center; justify-content:center; padding:1rem; }
+    .popup-overlay.open { display:flex; }
+    .popup-box { background:#fff; border-radius:16px; max-width:540px; width:100%; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.3); animation:popIn .3s ease; }
+    @keyframes popIn { from{transform:scale(.85);opacity:0} to{transform:scale(1);opacity:1} }
+    .popup-img { height:240px; background-size:cover; background-position:center; position:relative; }
+    .popup-close { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.5); color:#fff; border:none; border-radius:50%; width:34px; height:34px; font-size:1.1rem; cursor:pointer; transition:.3s; line-height:1; }
+    .popup-close:hover { background:var(--red); }
+    .popup-body { padding:1.5rem; }
+    .popup-badge { display:inline-block; background:var(--red); color:#fff; font-size:.7rem; font-weight:700; padding:3px 10px; border-radius:20px; margin-bottom:.75rem; }
+    .popup-body h2 { font-family:var(--font-display); font-size:1.5rem; margin-bottom:.4rem; color:var(--dark); }
+    .popup-body p { color:var(--gray); font-size:.88rem; line-height:1.7; margin-bottom:1rem; }
+    .popup-meta { display:flex; gap:1.5rem; margin-bottom:1.25rem; font-size:.82rem; color:var(--gray); }
+    .popup-meta span strong { color:var(--dark); }
+    .popup-price { font-size:1.4rem; font-weight:700; color:var(--red); margin-bottom:1.25rem; }
+    .popup-qty-row { display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; }
+    .qty-label { font-size:.85rem; font-weight:600; color:var(--charcoal); }
+    .popup-qty { display:flex; align-items:center; gap:10px; background:var(--light-gray); border-radius:30px; padding:6px 16px; }
+    .popup-qty button { width:30px; height:30px; border-radius:50%; border:2px solid var(--red); background:#fff; color:var(--red); font-size:1.1rem; font-weight:700; cursor:pointer; transition:.3s; line-height:1; }
+    .popup-qty button:hover { background:var(--red); color:#fff; }
+    .popup-qty span { font-weight:700; font-size:1rem; min-width:24px; text-align:center; }
+    .popup-total { font-size:.9rem; color:var(--gray); }
+    .popup-total strong { color:var(--red); font-size:1rem; }
+    .popup-actions { display:flex; gap:.75rem; }
+    .popup-add-btn { flex:1; padding:12px; background:var(--dark); color:#fff; border:none; border-radius:8px; font-size:.92rem; font-weight:700; cursor:pointer; transition:.3s; }
+    .popup-add-btn:hover { background:var(--charcoal); }
+    .popup-order-btn { flex:1; padding:12px; background:var(--red); color:#fff; border:none; border-radius:8px; font-size:.92rem; font-weight:700; cursor:pointer; transition:.3s; }
+    .popup-order-btn:hover { background:#a93226; }
+
+    /* ── CART FLOATING BUTTON ── */
+    .cart-float { position:fixed; bottom:28px; right:28px; z-index:1500; background:var(--red); color:#fff; border:none; border-radius:50px; padding:14px 22px; font-size:.92rem; font-weight:700; cursor:pointer; box-shadow:0 6px 24px rgba(192,57,43,.45); transition:.3s; display:none; align-items:center; gap:.6rem; }
+    .cart-float:hover { background:#a93226; transform:translateY(-2px); }
+    .cart-float-badge { background:#fff; color:var(--red); border-radius:50%; width:22px; height:22px; font-size:.75rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+
+    /* ── CART DRAWER ── */
+    .cart-drawer { position:fixed; right:-420px; top:0; bottom:0; width:380px; max-width:95vw; background:#fff; z-index:3000; box-shadow:-6px 0 30px rgba(0,0,0,.15); transition:.4s cubic-bezier(.4,0,.2,1); display:flex; flex-direction:column; }
+    .cart-drawer.open { right:0; }
+    .cart-drawer-header { padding:1.25rem 1.5rem; background:var(--dark); color:#fff; display:flex; align-items:center; justify-content:space-between; }
+    .cart-drawer-header h3 { font-family:var(--font-display); color:var(--gold); font-size:1.2rem; }
+    .cart-close-btn { background:none; border:none; color:#fff; font-size:1.4rem; cursor:pointer; padding:4px 8px; border-radius:4px; transition:.3s; }
+    .cart-close-btn:hover { background:rgba(255,255,255,.1); }
+    .cart-items { flex:1; overflow-y:auto; padding:1rem 1.5rem; }
+    .cart-empty-msg { text-align:center; padding:3rem 1rem; color:var(--gray); }
+    .cart-empty-msg .e-icon { font-size:3rem; margin-bottom:.75rem; }
+    .ci { display:flex; gap:.75rem; padding:.75rem 0; border-bottom:1px solid var(--light-gray); align-items:flex-start; }
+    .ci-img { width:56px; height:56px; border-radius:8px; background-size:cover; background-position:center; flex-shrink:0; }
+    .ci-info { flex:1; }
+    .ci-name { font-size:.88rem; font-weight:600; color:var(--dark); margin-bottom:2px; }
+    .ci-price { font-size:.82rem; color:var(--red); font-weight:700; }
+    .ci-qty-row { display:flex; align-items:center; gap:5px; margin-top:6px; }
+    .ci-qty-row button { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--red); background:transparent; color:var(--red); font-size:.85rem; cursor:pointer; line-height:1; transition:.3s; }
+    .ci-qty-row button:hover { background:var(--red); color:#fff; }
+    .ci-qty-row span { font-size:.82rem; font-weight:700; min-width:16px; text-align:center; }
+    .ci-del { background:none; border:none; color:#ccc; cursor:pointer; font-size:1rem; transition:.3s; padding:0; align-self:flex-start; }
+    .ci-del:hover { color:var(--red); }
+    .cart-footer { padding:1.25rem 1.5rem; border-top:2px solid var(--light-gray); }
+    .cart-total-row { display:flex; justify-content:space-between; font-size:.88rem; color:var(--gray); margin-bottom:5px; }
+    .cart-total-row.grand { font-size:1rem; font-weight:700; color:var(--dark); border-top:1px solid #ddd; padding-top:.5rem; margin-top:.5rem; }
+    .cart-total-row.grand .gv { color:var(--red); }
+    .cart-checkout-btn { width:100%; margin-top:1rem; padding:13px; background:var(--red); color:#fff; border:none; border-radius:8px; font-size:.95rem; font-weight:700; cursor:pointer; transition:.3s; letter-spacing:.5px; }
+    .cart-checkout-btn:hover { background:#a93226; }
+    .cart-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:2500; }
+    .cart-overlay.open { display:block; }
+
+    /* added toast */
+    .toast { position:fixed; bottom:100px; right:28px; background:var(--dark); color:#fff; padding:10px 18px; border-radius:8px; font-size:.85rem; font-weight:600; z-index:4000; opacity:0; transition:.3s; pointer-events:none; border-left:4px solid var(--gold); }
+    .toast.show { opacity:1; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">🍽 Vinegar</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="meals.html" class="active">Meals</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="awards.html">Awards</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <span class="eyebrow">Our Menu</span>
+    <h1>Explore Our Meals</h1>
+    <p>30+ delicious dishes crafted with the finest ingredients</p>
+  </div>
+
+  <!-- MEALS SECTION -->
+  <div class="section-block">
+    <div class="category-nav">
+      <button class="cat-btn active" onclick="filterMeals('all',this)">All Items</button>
+      <button class="cat-btn" onclick="filterMeals('regular',this)">Regular</button>
+      <button class="cat-btn" onclick="filterMeals('lunch',this)">Lunch</button>
+      <button class="cat-btn" onclick="filterMeals('snacks',this)">Snacks</button>
+      <button class="cat-btn" onclick="filterMeals('dessert',this)">Desserts</button>
+      <button class="cat-btn" onclick="filterMeals('beverages',this)">Beverages</button>
+    </div>
+    <div class="menu-cards" id="mealsGrid"></div>
+  </div>
+
+  <!-- POPUP MODAL -->
+  <div class="popup-overlay" id="popupOverlay" onclick="closePopupOutside(event)">
+    <div class="popup-box" id="popupBox">
+      <div class="popup-img" id="popupImg">
+        <button class="popup-close" onclick="closePopup()">✕</button>
+      </div>
+      <div class="popup-body">
+        <span class="popup-badge" id="popupBadge"></span>
+        <h2 id="popupName"></h2>
+        <p id="popupDesc"></p>
+        <div class="popup-meta">
+          <span>⏱ <strong id="popupTime"></strong></span>
+          <span>🍽 <strong id="popupCal"></strong></span>
+          <span>⭐ <strong id="popupRating"></strong></span>
+        </div>
+        <div class="popup-price" id="popupPrice"></div>
+        <div class="popup-qty-row">
+          <span class="qty-label">Quantity:</span>
+          <div class="popup-qty">
+            <button onclick="changePopupQty(-1)">−</button>
+            <span id="popupQty">1</span>
+            <button onclick="changePopupQty(1)">+</button>
+          </div>
+          <span class="popup-total">Total: <strong id="popupTotal"></strong></span>
+        </div>
+        <div class="popup-actions">
+          <button class="popup-add-btn" onclick="addFromPopup()">🛒 Add to Cart</button>
+          <button class="popup-order-btn" onclick="orderNow()">⚡ Order Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART OVERLAY -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>🛒 Your Cart</h3>
+      <button class="cart-close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total-row"><span>Subtotal</span><span id="cartSub"></span></div>
+      <div class="cart-total-row"><span>Delivery</span><span>Rs. 100</span></div>
+      <div class="cart-total-row"><span>Tax (5%)</span><span id="cartTax"></span></div>
+      <div class="cart-total-row grand"><span>Total</span><span class="gv" id="cartGrand"></span></div>
+      <button class="cart-checkout-btn" onclick="location.href='payment.html'">Proceed to Checkout →</button>
+    </div>
+  </div>
+
+  <!-- FLOATING CART BUTTON -->
+  <button class="cart-float" id="cartFloat" onclick="openCart()">
+    🛒 Cart <span class="cart-float-badge" id="cartFloatCount">0</span>
+  </button>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-brand">🍽 Vinegar</div><p>A modern dining experience with timeless flavors.</p></div>
+      <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="meals.html">Meals</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="catering.html">Catering</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📍 123 Food Street, Karachi</p><p>📞 +92-300-1234567</p><p>✉️ info@vinegar.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Vinegar Food Restaurant. All rights reserved. | <a href="sitemap.html">Sitemap</a></p></div>
+  </footer>
+
+<script>
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+/* ═══════════════════════════════════════
+   MEAL DATA – 30 items
+═══════════════════════════════════════ */
+const meals = [
+  /* REGULAR */
+  { id:1,  cat:'regular',  name:'Chicken Karahi',        desc:'Spiced tomato-based chicken curry served with garlic naan. A Pakistani classic cooked in a wok.',          price:1800, badge:'Chef\'s Pick', time:'35 min', cal:'520 kcal', rating:'4.9★', img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600' },
+  { id:2,  cat:'regular',  name:'Special Biryani',       desc:'Fragrant long-grain basmati rice with tender chicken, whole spices & caramelised onions.',               price:650,  badge:'Best Seller', time:'40 min', cal:'680 kcal', rating:'4.8★', img:'https://images.unsplash.com/photo-1563379091339-03246963d51b?w=600' },
+  { id:3,  cat:'regular',  name:'Zinger Burger',         desc:'Crispy fried chicken fillet with lettuce, tomato, special Vinegar sauce in a brioche bun.',              price:550,  badge:'Popular',     time:'15 min', cal:'620 kcal', rating:'4.7★', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600' },
+  { id:4,  cat:'regular',  name:'Chicken Pizza',         desc:'Thin-crust pizza loaded with grilled chicken, bell peppers, mozzarella & homemade tomato sauce.',        price:1200, badge:'',           time:'25 min', cal:'750 kcal', rating:'4.6★', img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600' },
+  { id:5,  cat:'regular',  name:'Mutton Handi',          desc:'Slow-cooked boneless mutton in a rich masala handi, garnished with fresh coriander & ginger.',           price:2200, badge:'Premium',     time:'50 min', cal:'740 kcal', rating:'4.9★', img:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600' },
+  { id:6,  cat:'regular',  name:'Alfredo Pasta',         desc:'Creamy white sauce pasta with grilled chicken, mushrooms, parmesan and fresh herbs.',                    price:950,  badge:'',           time:'20 min', cal:'580 kcal', rating:'4.5★', img:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600' },
+  { id:7,  cat:'regular',  name:'Club Sandwich',         desc:'Triple-decker sandwich with grilled chicken, crispy bacon, egg, lettuce, tomato & mayo.',                price:480,  badge:'',           time:'12 min', cal:'520 kcal', rating:'4.4★', img:'https://images.unsplash.com/photo-1528736235302-52922df5c122?w=600' },
+  { id:8,  cat:'regular',  name:'Beef Steak',            desc:'200g beef tenderloin grilled to perfection, served with mashed potatoes & mushroom sauce.',              price:2500, badge:'Premium',     time:'30 min', cal:'820 kcal', rating:'4.8★', img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=600' },
+  /* LUNCH */
+  { id:9,  cat:'lunch',    name:'Lunch Deal #1',         desc:'Main dish + fresh salad + soft drink combo. A complete satisfying lunch at an unbeatable price.',        price:950,  badge:'Deal',        time:'20 min', cal:'700 kcal', rating:'4.6★', img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600' },
+  { id:10, cat:'lunch',    name:'Office Lunch Box',      desc:'Nutritious rice + sabzi + daal + raita + naan combo, perfect for busy professionals.',                   price:750,  badge:'Office Pick', time:'15 min', cal:'650 kcal', rating:'4.5★', img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=600' },
+  { id:11, cat:'lunch',    name:'Combo Meal',            desc:'Zinger burger + large fries + regular drink. The ultimate fast-food combo meal.',                        price:850,  badge:'Value',       time:'15 min', cal:'900 kcal', rating:'4.7★', img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600' },
+  { id:12, cat:'lunch',    name:'Grilled Chicken Platter',desc:'Half grilled chicken with garlic bread, coleslaw, and your choice of dipping sauce.',                  price:1100, badge:'',           time:'25 min', cal:'560 kcal', rating:'4.6★', img:'https://images.unsplash.com/photo-1598103442097-8b74394b95c7?w=600' },
+  { id:13, cat:'lunch',    name:'Dal Makhani Bowl',      desc:'Creamy slow-cooked black lentils in butter & spices, served with steamed basmati rice.',                price:600,  badge:'Veg',         time:'20 min', cal:'480 kcal', rating:'4.4★', img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600' },
+  { id:14, cat:'lunch',    name:'Fish & Chips',          desc:'Crispy battered fish fillet with thick-cut chips, tartare sauce and mushy peas.',                       price:980,  badge:'',           time:'20 min', cal:'640 kcal', rating:'4.3★', img:'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=600' },
+  /* SNACKS */
+  { id:15, cat:'snacks',   name:'Crispy Fries',          desc:'Golden thick-cut fries tossed in sea salt, served with ketchup and our house garlic mayo.',             price:250,  badge:'',           time:'10 min', cal:'310 kcal', rating:'4.5★', img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600' },
+  { id:16, cat:'snacks',   name:'Chicken Shawarma',      desc:'Marinated grilled chicken wrapped in flatbread with garlic sauce, pickles and fresh veggies.',          price:380,  badge:'Popular',     time:'12 min', cal:'430 kcal', rating:'4.7★', img:'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=600' },
+  { id:17, cat:'snacks',   name:'Chicken Nuggets (6pc)', desc:'Crispy golden nuggets made from 100% chicken breast, served with BBQ & sweet chilli sauce.',            price:350,  badge:'Kids\' Fav',  time:'10 min', cal:'380 kcal', rating:'4.6★', img:'https://images.unsplash.com/photo-1562967914-608f82629710?w=600' },
+  { id:18, cat:'snacks',   name:'Onion Rings',           desc:'Thick battered onion rings, golden and crunchy, served with ranch dipping sauce.',                      price:220,  badge:'',           time:'10 min', cal:'290 kcal', rating:'4.2★', img:'https://images.unsplash.com/photo-1639024471283-03518883512d?w=600' },
+  { id:19, cat:'snacks',   name:'Samosa Platter (4pc)',  desc:'Crispy triangle pastries filled with spiced potatoes & peas. Served with mint chutney.',               price:200,  badge:'Desi',        time:'8 min',  cal:'260 kcal', rating:'4.5★', img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600' },
+  { id:20, cat:'snacks',   name:'Loaded Nachos',         desc:'Tortilla chips piled with cheddar cheese, jalapeños, salsa, sour cream and guacamole.',                price:550,  badge:'',           time:'12 min', cal:'520 kcal', rating:'4.4★', img:'https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=600' },
+  { id:21, cat:'snacks',   name:'Spring Rolls (4pc)',    desc:'Crispy rolls filled with seasoned chicken & vegetables. Served with sweet chilli sauce.',               price:280,  badge:'',           time:'10 min', cal:'300 kcal', rating:'4.3★', img:'https://images.unsplash.com/photo-1548507698-b7c7d7ea2afe?w=600' },
+  /* DESSERTS */
+  { id:22, cat:'dessert',  name:'Chocolate Brownie',     desc:'Warm fudgy dark chocolate brownie served with a scoop of vanilla ice cream and hot fudge drizzle.',    price:350,  badge:'Must Try',    time:'5 min',  cal:'480 kcal', rating:'4.8★', img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600' },
+  { id:23, cat:'dessert',  name:'Gulab Jamun (4pc)',     desc:'Soft milk-solid dumplings soaked in rose-flavoured sugar syrup. A beloved South Asian classic.',        price:200,  badge:'Desi',        time:'5 min',  cal:'320 kcal', rating:'4.7★', img:'https://images.unsplash.com/photo-1601302676054-aa62f7bf1f9b?w=600' },
+  { id:24, cat:'dessert',  name:'Ice Cream (2 Scoops)',  desc:'Rich creamy ice cream in your choice of 12 flavours: chocolate, vanilla, mango, strawberry & more.',   price:280,  badge:'',           time:'3 min',  cal:'250 kcal', rating:'4.6★', img:'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600' },
+  { id:25, cat:'dessert',  name:'Kheer',                 desc:'Creamy rice pudding slow-cooked with whole milk, sugar, cardamom, saffron and topped with almonds.',   price:250,  badge:'Traditional',  time:'5 min',  cal:'340 kcal', rating:'4.5★', img:'https://images.unsplash.com/photo-1605197584547-542d2a4e7abb?w=600' },
+  { id:26, cat:'dessert',  name:'Tiramisu',              desc:'Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream, dusted with cocoa.',     price:420,  badge:'Italian',      time:'5 min',  cal:'400 kcal', rating:'4.7★', img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600' },
+  /* BEVERAGES */
+  { id:27, cat:'beverages',name:'Specialty Coffee',      desc:'Freshly brewed espresso-based drinks: Latte, Cappuccino, Americano, Macchiato & more.',                price:380,  badge:'Barista',      time:'5 min',  cal:'120 kcal', rating:'4.8★', img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600' },
+  { id:28, cat:'beverages',name:'Chocolate Milkshake',   desc:'Thick, rich, indulgent milkshake blended with premium chocolate ice cream and whole milk.',             price:400,  badge:'Thick!',       time:'5 min',  cal:'520 kcal', rating:'4.9★', img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600' },
+  { id:29, cat:'beverages',name:'Fresh Mango Juice',     desc:'100% pure fresh squeezed mango juice. No preservatives, no added sugar. Just pure mango goodness.',    price:300,  badge:'Fresh',        time:'5 min',  cal:'160 kcal', rating:'4.7★', img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600' },
+  { id:30, cat:'beverages',name:'Mint Lemonade',         desc:'Refreshing house-made lemonade blended with fresh mint leaves, lemon juice and a pinch of salt.',      price:250,  badge:'Refreshing',   time:'5 min',  cal:'90 kcal',  rating:'4.8★', img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600' },
+];
+
+/* ═══════════════════════════════════════
+   CART STATE
+═══════════════════════════════════════ */
+let cart = {};       // { id: qty }
+let activeFilter = 'all';
+let popupItem = null;
+let popupQty  = 1;
+
+/* ─── RENDER GRID ─── */
+function filterMeals(cat, btn){
+  activeFilter = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+}
+
+function renderGrid(){
+  const list = activeFilter === 'all' ? meals : meals.filter(m => m.cat === activeFilter);
+  const g = document.getElementById('mealsGrid');
+  g.innerHTML = list.map(m => {
+    const qty = cart[m.id] || 0;
+    return `
+    <div class="menu-card" onclick="openPopup(${m.id})">
+      <div class="menu-card-img" style="background-image:url('${m.img}')">
+        ${m.badge ? `<span class="meal-badge">${m.badge}</span>` : ''}
+      </div>
+      <div class="menu-card-body">
+        <h3>${m.name}</h3>
+        <p>${m.desc.substring(0,70)}...</p>
+        <div class="card-footer">
+          <span class="price">Rs. ${m.price.toLocaleString()}</span>
+          ${qty === 0
+            ? `<button class="add-cart-btn" onclick="event.stopPropagation();quickAdd(${m.id})">+ Add</button>`
+            : `<div class="added-ctrl" onclick="event.stopPropagation()">
+                 <button onclick="changeQty(${m.id},-1)">−</button>
+                 <span>${qty}</span>
+                 <button onclick="changeQty(${m.id},1)">+</button>
+               </div>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ─── QUICK ADD (card button) ─── */
+function quickAdd(id){
+  cart[id] = (cart[id]||0) + 1;
+  renderGrid();
+  updateCartUI();
+  showToast('Added to cart! 🛒');
+}
+function changeQty(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if(cart[id] <= 0) delete cart[id];
+  renderGrid();
+  updateCartUI();
+}
+
+/* ─── POPUP ─── */
+function openPopup(id){
+  popupItem = meals.find(m => m.id === id);
+  popupQty  = 1;
+  // fill popup
+  document.getElementById('popupImg').style.backgroundImage = `url('${popupItem.img}')`;
+  document.getElementById('popupBadge').textContent  = popupItem.badge || popupItem.cat.toUpperCase();
+  document.getElementById('popupBadge').style.display = popupItem.badge || true ? 'inline-block' : 'none';
+  document.getElementById('popupName').textContent   = popupItem.name;
+  document.getElementById('popupDesc').textContent   = popupItem.desc;
+  document.getElementById('popupTime').textContent   = popupItem.time;
+  document.getElementById('popupCal').textContent    = popupItem.cal;
+  document.getElementById('popupRating').textContent = popupItem.rating;
+  document.getElementById('popupPrice').textContent  = `Rs. ${popupItem.price.toLocaleString()}`;
+  document.getElementById('popupQty').textContent    = popupQty;
+  document.getElementById('popupTotal').textContent  = `Rs. ${(popupItem.price * popupQty).toLocaleString()}`;
+  document.getElementById('popupOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function changePopupQty(d){
+  popupQty = Math.max(1, popupQty + d);
+  document.getElementById('popupQty').textContent   = popupQty;
+  document.getElementById('popupTotal').textContent = `Rs. ${(popupItem.price * popupQty).toLocaleString()}`;
+}
+function closePopup(){
+  document.getElementById('popupOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closePopupOutside(e){
+  if(e.target === document.getElementById('popupOverlay')) closePopup();
+}
+function addFromPopup(){
+  cart[popupItem.id] = (cart[popupItem.id]||0) + popupQty;
+  renderGrid();
+  updateCartUI();
+  showToast(`${popupQty}× ${popupItem.name} added! 🛒`);
+  closePopup();
+}
+function orderNow(){
+  cart[popupItem.id] = (cart[popupItem.id]||0) + popupQty;
+  updateCartUI();
+  closePopup();
+  location.href = 'payment.html';
+}
+
+/* ─── CART DRAWER ─── */
+function openCart(){
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCartDrawer();
+}
+function closeCart(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderCartDrawer(){
+  const keys = Object.keys(cart);
+  const ci = document.getElementById('cartItems');
+  const cf = document.getElementById('cartFooter');
+  if(!keys.length){
+    ci.innerHTML = '<div class="cart-empty-msg"><div class="e-icon">🛒</div><p>Your cart is empty.<br>Add some delicious items!</p></div>';
+    cf.style.display = 'none';
+    return;
+  }
+  let sub = 0;
+  ci.innerHTML = keys.map(k => {
+    const m = meals.find(x => x.id == k);
+    const line = m.price * cart[k];
+    sub += line;
+    return `<div class="ci">
+      <div class="ci-img" style="background-image:url('${m.img}')"></div>
+      <div class="ci-info">
+        <div class="ci-name">${m.name}</div>
+        <div class="ci-price">Rs. ${line.toLocaleString()}</div>
+        <div class="ci-qty-row">
+          <button onclick="drawerQty(${m.id},-1)">−</button>
+          <span>${cart[k]}</span>
+          <button onclick="drawerQty(${m.id},1)">+</button>
+        </div>
+      </div>
+      <button class="ci-del" onclick="removeItem(${m.id})" title="Remove">✕</button>
+    </div>`;
+  }).join('');
+  const tax = Math.round(sub * 0.05);
+  document.getElementById('cartSub').textContent   = `Rs. ${sub.toLocaleString()}`;
+  document.getElementById('cartTax').textContent   = `Rs. ${tax.toLocaleString()}`;
+  document.getElementById('cartGrand').textContent = `Rs. ${(sub+100+tax).toLocaleString()}`;
+  cf.style.display = 'block';
+}
+function drawerQty(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if(cart[id] <= 0) delete cart[id];
+  renderCartDrawer();
+  renderGrid();
+  updateCartUI();
+}
+function removeItem(id){
+  delete cart[id];
+  renderCartDrawer();
+  renderGrid();
+  updateCartUI();
+}
+
+/* ─── CART COUNT & FLOAT BUTTON ─── */
+function updateCartUI(){
+  const total = Object.values(cart).reduce((s,v)=>s+v,0);
+  document.getElementById('cartFloatCount').textContent = total;
+  const btn = document.getElementById('cartFloat');
+  btn.style.display = total > 0 ? 'flex' : 'none';
+}
+
+/* ─── TOAST ─── */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+/* ─── INIT ─── */
+renderGrid();
+updateCartUI();
+</script>
+</body>
+</html>

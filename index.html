@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vinegar Food Restaurant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">🍽 Vinegar</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="meals.html">Meals</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="awards.html">Awards</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <!-- HERO SLIDER -->
+  <section class="hero" id="hero">
+    <div class="slides">
+      <div class="slide active" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400') center/cover;">
+        <div class="slide-content">
+          <span class="eyebrow">Chef's Special</span>
+          <h1>Authentic Wood-Fired Pizza</h1>
+          <p>Crafted with imported Italian flour & fresh toppings</p>
+          <a href="meals.html" class="btn-primary">Explore Menu</a>
+        </div>
+      </div>
+      <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1400') center/cover;">
+        <div class="slide-content">
+          <span class="eyebrow">Grill Masters</span>
+          <h1>Juicy Gourmet Burgers</h1>
+          <p>Flame-grilled patties with house-made sauces</p>
+          <a href="meals.html" class="btn-primary">See All Burgers</a>
+        </div>
+      </div>
+      <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1400') center/cover;">
+        <div class="slide-content">
+          <span class="eyebrow">BBQ Nights</span>
+          <h1>Smoky BBQ Platters</h1>
+          <p>Slow-smoked ribs & wings, Friday to Sunday</p>
+          <a href="catering.html" class="btn-primary">Book Catering</a>
+        </div>
+      </div>
+      <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1400') center/cover;">
+        <div class="slide-content">
+          <span class="eyebrow">Pasta Lovers</span>
+          <h1>Creamy Alfredo Pasta</h1>
+          <p>House-made pasta in silky parmesan cream sauce</p>
+          <a href="meals.html" class="btn-primary">Order Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+      <span class="dot" onclick="goToSlide(2)"></span>
+      <span class="dot" onclick="goToSlide(3)"></span>
+    </div>
+    <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+    <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="highlights">
+    <div class="highlight-card">
+      <div class="highlight-icon">⭐</div>
+      <div class="highlight-num">1000+</div>
+      <div class="highlight-label">Branches Nationwide</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">⭐</div>
+      <div class="highlight-num">72</div>
+      <div class="highlight-label">Rotating Menus</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">⭐</div>
+      <div class="highlight-num">240,000</div>
+      <div class="highlight-label">Delicacies Served</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-icon">⭐</div>
+      <div class="highlight-num">Decades</div>
+      <div class="highlight-label">Serving Since</div>
+    </div>
+  </section>
+
+  <!-- MEALS PREVIEW -->
+  <section class="section-block">
+    <div class="section-header">
+      <h2>Our Meals</h2>
+      <p>From hearty regular meals to sweet desserts — something for every craving.</p>
+    </div>
+    <div class="meals-grid">
+      <a href="meals.html" class="meal-card">
+        <div class="meal-img" style="background:url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600') center/cover"></div>
+        <div class="meal-info"><h3>Regular Meals</h3><p>Chicken Karahi, Biryani, Burger & more</p></div>
+      </a>
+      <a href="meals.html" class="meal-card">
+        <div class="meal-img" style="background:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600') center/cover"></div>
+        <div class="meal-info"><h3>Lunch Specials</h3><p>Combo deals, Office lunch, Lunch packs</p></div>
+      </a>
+      <a href="meals.html" class="meal-card">
+        <div class="meal-img" style="background:url('https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600') center/cover"></div>
+        <div class="meal-info"><h3>Snacks</h3><p>Fries, Shawarma, Nuggets, Sandwich</p></div>
+      </a>
+      <a href="meals.html" class="meal-card">
+        <div class="meal-img" style="background:url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600') center/cover"></div>
+        <div class="meal-info"><h3>Desserts</h3><p>Ice cream, Brownie, Cake, Gulab Jamun</p></div>
+      </a>
+      <a href="meals.html" class="meal-card">
+        <div class="meal-img" style="background:url('https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600') center/cover"></div>
+        <div class="meal-info"><h3>Beverages</h3><p>Coffee, Tea, Soft drinks, Milkshake</p></div>
+      </a>
+    </div>
+    <div class="center-btn"><a href="meals.html" class="btn-outline">View Full Menu →</a></div>
+  </section>
+
+  <!-- POPULAR DISHES – REDESIGNED -->
+  <section class="pop-dishes-section">
+    <style>
+      .pop-dishes-section {
+        background: linear-gradient(160deg, #0d0d0d 0%, #1c1008 50%, #0d0d0d 100%);
+        padding: 6rem 2rem; position: relative; overflow: hidden;
+      }
+      .pop-dishes-section::before {
+        content:''; position:absolute; inset:0; pointer-events:none;
+        background:
+          radial-gradient(ellipse at 10% 50%, rgba(212,172,13,.12) 0%, transparent 55%),
+          radial-gradient(ellipse at 90% 30%, rgba(192,57,43,.10) 0%, transparent 55%);
+      }
+      .pd-header { text-align:center; margin-bottom:3.5rem; position:relative; z-index:1; }
+      .pd-eyebrow {
+        display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:4px;
+        text-transform:uppercase; color:#D4AC0D;
+        border:1px solid rgba(212,172,13,.4); padding:5px 18px; border-radius:30px; margin-bottom:1rem;
+      }
+      .pd-header h2 {
+        font-family:'Playfair Display',serif;
+        font-size:clamp(2rem,4vw,3.2rem); color:#fff; font-weight:900;
+        margin-bottom:.5rem; text-shadow:0 2px 20px rgba(212,172,13,.2);
+      }
+      .pd-header h2 span { color:#D4AC0D; }
+      .pd-header p { color:#888; font-size:.95rem; }
+
+      .pd-tabs {
+        display:flex; gap:.6rem; justify-content:center;
+        flex-wrap:wrap; margin-bottom:2.5rem; position:relative; z-index:1;
+      }
+      .pd-tab {
+        padding:7px 20px; border:1.5px solid rgba(212,172,13,.35);
+        border-radius:30px; background:transparent; color:#888;
+        font-size:.82rem; font-weight:600; cursor:pointer; transition:.3s; letter-spacing:.5px;
+      }
+      .pd-tab.active,.pd-tab:hover { background:#D4AC0D; color:#0d0d0d; border-color:#D4AC0D; }
+
+      .pd-grid {
+        display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+        gap:1.4rem; max-width:1160px; margin:0 auto; position:relative; z-index:1;
+      }
+      .pd-card {
+        background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+        border-radius:16px; overflow:hidden; transition:.35s; cursor:pointer;
+      }
+      .pd-card:hover {
+        transform:translateY(-6px); border-color:rgba(212,172,13,.5);
+        background:rgba(212,172,13,.06); box-shadow:0 16px 40px rgba(0,0,0,.4);
+      }
+      .pd-img { height:180px; background-size:cover; background-position:center; position:relative; }
+      .pd-img::after {
+        content:''; position:absolute; inset:0;
+        background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.7));
+      }
+      .pd-badge {
+        position:absolute; top:12px; left:12px; z-index:2;
+        background:#D4AC0D; color:#0d0d0d;
+        font-size:.65rem; font-weight:800; padding:3px 10px;
+        border-radius:20px; letter-spacing:.8px; text-transform:uppercase;
+      }
+      .pd-cat-label {
+        position:absolute; bottom:12px; right:12px; z-index:2;
+        background:rgba(0,0,0,.6); color:#aaa; font-size:.68rem;
+        padding:3px 10px; border-radius:20px; border:1px solid rgba(255,255,255,.15);
+      }
+      .pd-body { padding:1.25rem; }
+      .pd-name { font-family:'Playfair Display',serif; font-size:1.1rem; color:#fff; font-weight:700; margin-bottom:.3rem; }
+      .pd-desc { font-size:.8rem; color:#777; line-height:1.6; margin-bottom:.9rem; }
+      .pd-footer { display:flex; align-items:center; justify-content:space-between; }
+      .pd-price { font-size:1.1rem; font-weight:800; color:#D4AC0D; letter-spacing:.5px; }
+      .pd-rating { font-size:.75rem; color:#888; margin-top:2px; }
+      .pd-rating span { color:#D4AC0D; }
+      .pd-order-btn {
+        background:transparent; border:1.5px solid rgba(212,172,13,.5);
+        color:#D4AC0D; font-size:.75rem; font-weight:700;
+        padding:5px 14px; border-radius:20px; cursor:pointer; transition:.3s;
+      }
+      .pd-order-btn:hover { background:#D4AC0D; color:#0d0d0d; }
+
+      .pd-cta { text-align:center; margin-top:3rem; position:relative; z-index:1; }
+      .pd-cta p { color:#666; font-size:.88rem; margin-bottom:1.25rem; }
+      .pd-cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+      .pd-btn-gold {
+        padding:13px 34px; background:#D4AC0D; color:#0d0d0d;
+        border:2px solid #D4AC0D; border-radius:8px;
+        font-size:.92rem; font-weight:700; text-decoration:none; transition:.3s;
+      }
+      .pd-btn-gold:hover { background:transparent; color:#D4AC0D; }
+      .pd-btn-out {
+        padding:13px 34px; background:transparent; color:#fff;
+        border:2px solid rgba(255,255,255,.25); border-radius:8px;
+        font-size:.92rem; font-weight:600; text-decoration:none; transition:.3s;
+      }
+      .pd-btn-out:hover { border-color:#D4AC0D; color:#D4AC0D; }
+
+      @media(max-width:600px){
+        .pd-grid { grid-template-columns:1fr 1fr; }
+        .pd-img { height:140px; }
+      }
+      @media(max-width:380px){ .pd-grid { grid-template-columns:1fr; } }
+    </style>
+
+    <div class="pd-header">
+      <span class="pd-eyebrow">🍽 Fan Favourites</span>
+      <h2>Our <span>Popular</span> Dishes</h2>
+      <p>Handpicked by thousands of happy customers — order yours today</p>
+    </div>
+
+    <div class="pd-tabs">
+      <button class="pd-tab active" onclick="pdFilter('all',this)">All</button>
+      <button class="pd-tab" onclick="pdFilter('regular',this)">Regular</button>
+      <button class="pd-tab" onclick="pdFilter('snacks',this)">Snacks</button>
+      <button class="pd-tab" onclick="pdFilter('dessert',this)">Desserts</button>
+      <button class="pd-tab" onclick="pdFilter('beverages',this)">Beverages</button>
+    </div>
+
+    <div class="pd-grid" id="pdGrid"></div>
+
+    <div class="pd-cta">
+      <p>Showing our top picks · 30+ more dishes available on the full menu</p>
+      <div class="pd-cta-btns">
+        <a href="meals.html" class="pd-btn-gold">🍴 View Full Menu</a>
+        <a href="payment.html" class="pd-btn-out">⚡ Order Online Now</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const pdItems = [
+      { name:'Chicken Karahi',    price:'Rs. 1,800', rating:'4.9', cat:'regular',   badge:"Chef's Pick", desc:'Spiced tomato-based chicken curry served with garlic naan.',        img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500' },
+      { name:'Special Biryani',   price:'Rs. 650',   rating:'4.8', cat:'regular',   badge:'Best Seller', desc:'Fragrant basmati rice with tender chicken and whole spices.',        img:'https://images.unsplash.com/photo-1563379091339-03246963d51b?w=500' },
+      { name:'Zinger Burger',     price:'Rs. 550',   rating:'4.7', cat:'regular',   badge:'Popular',     desc:'Crispy fried chicken with lettuce, tomato and special sauce.',       img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500' },
+      { name:'Chicken Pizza',     price:'Rs. 1,200', rating:'4.6', cat:'regular',   badge:'',            desc:'Thin-crust pizza with grilled chicken and mozzarella cheese.',       img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500' },
+      { name:'BBQ Platter',       price:'Rs. 2,200', rating:'4.9', cat:'regular',   badge:'Premium',     desc:'Mixed grill platter with seekh, boti, tikka and fresh naan.',       img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=500' },
+      { name:'Alfredo Pasta',     price:'Rs. 950',   rating:'4.5', cat:'regular',   badge:'',            desc:'Creamy white sauce pasta with grilled chicken and parmesan.',       img:'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=500' },
+      { name:'Crispy Fries',      price:'Rs. 250',   rating:'4.5', cat:'snacks',    badge:'',            desc:'Golden thick-cut fries with ketchup and house garlic mayo.',        img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500' },
+      { name:'Chicken Shawarma',  price:'Rs. 380',   rating:'4.7', cat:'snacks',    badge:'Popular',     desc:'Marinated grilled chicken in flatbread with garlic sauce.',          img:'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?w=500' },
+      { name:'Chocolate Brownie', price:'Rs. 350',   rating:'4.8', cat:'dessert',   badge:'Must Try',    desc:'Warm fudgy brownie with vanilla ice cream and hot fudge drizzle.',  img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500' },
+      { name:'Gulab Jamun',       price:'Rs. 200',   rating:'4.7', cat:'dessert',   badge:'Desi',        desc:'Soft milk-solid dumplings in rose-flavoured sugar syrup.',           img:'https://images.unsplash.com/photo-1601302676054-aa62f7bf1f9b?w=500' },
+      { name:'Milkshake',         price:'Rs. 400',   rating:'4.9', cat:'beverages', badge:'Thick!',      desc:'Thick creamy milkshake available in 8 amazing flavours.',            img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500' },
+      { name:'Fresh Mango Juice', price:'Rs. 300',   rating:'4.7', cat:'beverages', badge:'Fresh',       desc:'100% pure fresh squeezed mango juice with no added sugar.',         img:'https://images.unsplash.com/photo-1497534446932-c925b458314e?w=500' },
+    ];
+    const catLabels = { regular:'Regular', snacks:'Snacks', dessert:'Dessert', beverages:'Beverage' };
+    let pdActive = 'all';
+
+    function pdFilter(cat, btn) {
+      pdActive = cat;
+      document.querySelectorAll('.pd-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPd();
+    }
+
+    function renderPd() {
+      const list = pdActive === 'all' ? pdItems : pdItems.filter(i => i.cat === pdActive);
+      document.getElementById('pdGrid').innerHTML = list.map(item => `
+        <div class="pd-card" onclick="location.href='meals.html'">
+          <div class="pd-img" style="background-image:url('${item.img}')">
+            ${item.badge ? `<span class="pd-badge">${item.badge}</span>` : ''}
+            <span class="pd-cat-label">${catLabels[item.cat]}</span>
+          </div>
+          <div class="pd-body">
+            <div class="pd-name">${item.name}</div>
+            <div class="pd-desc">${item.desc}</div>
+            <div class="pd-footer">
+              <div>
+                <div class="pd-price">${item.price}</div>
+                <div class="pd-rating"><span>★</span> ${item.rating} / 5.0</div>
+              </div>
+              <button class="pd-order-btn" onclick="event.stopPropagation();location.href='payment.html'">Order →</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.pd-card').forEach((c, i) => {
+        c.style.opacity = '0';
+        c.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          c.style.transition = 'opacity .4s ease, transform .4s ease';
+          c.style.opacity = '1';
+          c.style.transform = 'translateY(0)';
+        }, i * 60);
+      });
+    }
+
+    renderPd();
+  </script>
+
+  <!-- RECIPE OF THE MONTH -->
+  <section class="section-block">
+    <div class="recipe-spotlight">
+      <div class="recipe-text">
+        <span class="eyebrow">Recipe of the Month</span>
+        <h2>Special Alfredo Pasta</h2>
+        <p>Creamy, rich, and incredibly satisfying. This month's star dish features hand-rolled pasta, imported parmesan, and our secret spice blend.</p>
+        <ul class="recipe-list">
+          <li>🧄 Garlic butter base</li>
+          <li>🧀 Double parmesan cream</li>
+          <li>🍝 Fresh house-made pasta</li>
+          <li>🌿 Basil & black pepper finish</li>
+        </ul>
+        <a href="recipe.html" class="btn-primary">See Full Recipe</a>
+      </div>
+      <div class="recipe-img" style="background:url('https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800') center/cover"></div>
+    </div>
+  </section>
+
+  <!-- CATERING CTA -->
+  <section class="catering-cta">
+    <div class="cta-content">
+      <h2>Catering for Every Occasion</h2>
+      <p>Weddings · Birthday Events · Corporate Gatherings</p>
+      <a href="catering.html" class="btn-primary">Book Catering</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand">🍽 Vinegar</div>
+        <p>A modern dining experience with timeless flavors. Serving you since decades.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="meals.html">Meals</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="awards.html">Awards</a></li>
+          <li><a href="sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="catering.html">Catering</a></li>
+          <li><a href="recipe.html">Recipe of Month</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <p>📍 123 Food Street, Karachi</p>
+        <p>📞 +92-300-1234567</p>
+        <p>✉️ info@vinegar.com</p>
+        <div class="social-icons">
+          <span>📘</span><span>📷</span><span>🐦</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Vinegar Food Restaurant. All rights reserved. | <a href="sitemap.html">Sitemap</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

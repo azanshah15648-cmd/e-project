@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment – Vinegar Food Restaurant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Layout ── */
+    .pay-wrapper { max-width:1100px; margin:0 auto; padding:4rem 2rem; display:grid; grid-template-columns:1.4fr 1fr; gap:3rem; align-items:start; }
+
+    /* ── Validation ── */
+    .pv-group { margin-bottom:1.25rem; position:relative; }
+    .pv-group label { display:block; font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.5px; margin-bottom:5px; color:var(--charcoal); }
+    .pv-group input, .pv-group select, .pv-group textarea {
+      width:100%; padding:11px 38px 11px 14px; border:2px solid #e0ddd8; border-radius:8px;
+      font-family:var(--font-body); font-size:.92rem; color:var(--dark); background:#fff; transition:.3s;
+    }
+    .pv-group input:focus, .pv-group select:focus, .pv-group textarea:focus { outline:none; border-color:var(--red); }
+    .pv-group input.perror  { border-color:#e74c3c!important; background:#fff8f8; }
+    .pv-group input.pvalid  { border-color:#27ae60!important; background:#f8fff8; }
+    .pv-group select.perror { border-color:#e74c3c!important; }
+    .pv-group select.pvalid { border-color:#27ae60!important; }
+    .pv-icon { position:absolute; right:12px; top:38px; font-size:.9rem; pointer-events:none; }
+    .perr { display:none; color:#e74c3c; font-size:.76rem; font-weight:600; margin-top:4px;
+      padding:3px 8px; background:#fff0f0; border-left:3px solid #e74c3c; border-radius:3px; }
+    .perr.show { display:block; }
+
+    /* ── Form box ── */
+    .pay-form-box { background:#fff; border-radius:14px; box-shadow:0 4px 24px rgba(0,0,0,.09); padding:2.5rem; }
+    .pay-form-box h2 { font-family:var(--font-display); font-size:1.8rem; color:var(--dark); margin-bottom:.3rem; }
+    .pay-form-box>p { color:var(--gray); font-size:.88rem; margin-bottom:2rem; }
+
+    /* Step tabs */
+    .step-tabs { display:flex; border:2px solid var(--red); border-radius:8px; overflow:hidden; margin-bottom:2rem; }
+    .s-tab { flex:1; padding:10px 6px; text-align:center; font-size:.78rem; font-weight:600; color:var(--red); cursor:pointer; background:transparent; border:none; border-right:1px solid var(--red); transition:.3s; }
+    .s-tab:last-child { border-right:none; }
+    .s-tab.active { background:var(--red); color:#fff; }
+    .s-tab span { display:block; font-size:.68rem; font-weight:400; opacity:.8; margin-top:2px; }
+
+    /* Form sections */
+    .f-sec { display:none; }
+    .f-sec.active { display:block; }
+    .pv-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+    /* Delivery toggle */
+    .del-tog { display:flex; border:2px solid var(--red); border-radius:8px; overflow:hidden; margin-bottom:1.5rem; }
+    .del-btn { flex:1; padding:10px; text-align:center; font-size:.88rem; font-weight:600; cursor:pointer; border:none; background:transparent; color:var(--red); transition:.3s; }
+    .del-btn.active { background:var(--red); color:#fff; }
+
+    /* Payment methods */
+    .method-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.75rem; margin-bottom:1.5rem; }
+    .m-card { border:2px solid #e0ddd8; border-radius:10px; padding:1rem .5rem; text-align:center; cursor:pointer; transition:.3s; }
+    .m-card:hover { border-color:var(--red); }
+    .m-card.sel { border-color:var(--red); background:#fff5f5; }
+    .m-card .mi { font-size:1.8rem; margin-bottom:.4rem; }
+    .m-card .mn { font-size:.75rem; font-weight:600; color:var(--charcoal); }
+
+    /* Card panel */
+    .card-wrap { position:relative; }
+    .card-wrap input { padding-right:70px; letter-spacing:2px; }
+    .card-badges { position:absolute; right:12px; top:50%; transform:translateY(-50%); display:flex; gap:4px; }
+    .cb { padding:2px 6px; border-radius:3px; font-weight:700; font-size:.62rem; letter-spacing:.4px; }
+    .cb-v { background:#1a1f71; color:#fff; }
+    .cb-m { background:#eb001b; color:#fff; }
+
+    /* Wallet / COD panels */
+    .wallet-panel { background:var(--light-gray); border-radius:10px; padding:1.5rem; text-align:center; margin-bottom:1.25rem; font-size:.88rem; color:var(--gray); line-height:1.7; }
+    .cod-panel { background:#fff8e1; border:2px solid var(--gold); border-radius:10px; padding:1.25rem; font-size:.88rem; color:var(--charcoal); margin-bottom:1.25rem; line-height:1.7; }
+
+    /* Nav buttons */
+    .f-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:2rem; }
+    .btn-back { padding:12px 28px; background:transparent; border:2px solid var(--gray); color:var(--gray); border-radius:8px; font-size:.9rem; font-weight:600; cursor:pointer; transition:.3s; }
+    .btn-back:hover { border-color:var(--dark); color:var(--dark); }
+    .btn-next { flex:1; padding:12px 28px; background:var(--red); color:#fff; border:2px solid var(--red); border-radius:8px; font-size:.9rem; font-weight:700; cursor:pointer; letter-spacing:.5px; transition:.3s; }
+    .btn-next:hover { background:#a93226; }
+
+    /* Summary */
+    .order-summary { background:#fff; border-radius:14px; box-shadow:0 2px 20px rgba(0,0,0,.08); padding:2rem; position:sticky; top:84px; }
+    .order-summary h3 { font-family:var(--font-display); font-size:1.3rem; color:var(--dark); margin-bottom:1.25rem; padding-bottom:.6rem; border-bottom:2px solid var(--red); }
+    .oi { display:flex; justify-content:space-between; padding:.6rem 0; border-bottom:1px solid #f0edea; font-size:.88rem; }
+    .oi:last-of-type { border-bottom:none; }
+    .oi-name { color:var(--charcoal); font-weight:500; }
+    .oi-qty { background:var(--light-gray); color:var(--gray); font-size:.72rem; padding:2px 7px; border-radius:20px; margin-left:5px; }
+    .oi-price { color:var(--red); font-weight:700; }
+    .totals { margin-top:1rem; border-top:2px solid var(--light-gray); padding-top:.75rem; }
+    .tr { display:flex; justify-content:space-between; font-size:.86rem; color:var(--gray); padding:3px 0; }
+    .tr.grand { font-size:1rem; font-weight:700; color:var(--dark); border-top:1px solid #ddd; margin-top:.4rem; padding-top:.6rem; }
+    .tr.grand .gp { color:var(--red); }
+    .promo-row { display:flex; gap:.5rem; margin-top:1.25rem; }
+    .promo-row input { flex:1; padding:9px 12px; border:2px solid #e0ddd8; border-radius:8px; font-family:var(--font-body); font-size:.85rem; }
+    .promo-row input:focus { outline:none; border-color:var(--red); }
+    .promo-btn { padding:9px 16px; background:var(--dark); color:#fff; border:none; border-radius:8px; font-size:.82rem; font-weight:600; cursor:pointer; transition:.3s; }
+    .promo-btn:hover { background:var(--red); }
+
+    /* Success */
+    .success-screen { text-align:center; padding:3rem 1.5rem; }
+    .success-screen .si { font-size:4.5rem; animation:pop .5s ease; }
+    @keyframes pop { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+    .success-screen h2 { font-family:var(--font-display); font-size:1.8rem; margin:1rem 0 .5rem; }
+    .order-id { display:inline-block; background:var(--light-gray); border-radius:8px; padding:5px 18px; font-weight:700; color:var(--red); font-size:1rem; margin:.75rem 0 1.25rem; letter-spacing:1px; }
+    .s-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem; }
+
+    /* Security row */
+    .sec-row { display:flex; align-items:center; gap:.4rem; font-size:.76rem; color:var(--gray); margin-top:.6rem; }
+
+    @media(max-width:900px){ .pay-wrapper{grid-template-columns:1fr;} .order-summary{position:static;order:-1;} }
+    @media(max-width:480px){ .method-grid{grid-template-columns:repeat(2,1fr);} .pv-row{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">🍽 Vinegar</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="meals.html">Meals</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="awards.html">Awards</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+      <li><a href="payment.html" class="active" style="color:var(--gold);">🛒 Order Now</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <div class="page-hero">
+    <span class="eyebrow">Secure Checkout</span>
+    <h1>Order &amp; Payment</h1>
+    <p>Fast, safe &amp; easy – your food is just minutes away.</p>
+  </div>
+
+  <div class="pay-wrapper">
+
+    <!-- ══ LEFT: FORM ══ -->
+    <div>
+      <div class="pay-form-box">
+        <h2>Complete Your Order</h2>
+        <p>Fill in your details below to confirm your order.</p>
+
+        <!-- Step Tabs -->
+        <div class="step-tabs">
+          <button class="s-tab active" id="tab1">1<span>Delivery</span></button>
+          <button class="s-tab" id="tab2">2<span>Payment</span></button>
+          <button class="s-tab" id="tab3">3<span>Confirm</span></button>
+        </div>
+
+        <!-- ═══ STEP 1: Delivery ═══ -->
+        <div class="f-sec active" id="step1">
+          <div class="del-tog">
+            <button class="del-btn active" id="dBtn" onclick="setDelivery('delivery')">🛵 Delivery</button>
+            <button class="del-btn" id="pBtn" onclick="setDelivery('pickup')">🏠 Self Pickup</button>
+          </div>
+
+          <div class="pv-row">
+            <div class="pv-group">
+              <label>First Name *</label>
+              <input type="text" id="p_fname" placeholder="e.g. Sehar" autocomplete="off"/>
+              <span class="pv-icon" id="pi_fname"></span>
+              <div class="perr" id="pe_fname"></div>
+            </div>
+            <div class="pv-group">
+              <label>Last Name *</label>
+              <input type="text" id="p_lname" placeholder="e.g. Fatima" autocomplete="off"/>
+              <span class="pv-icon" id="pi_lname"></span>
+              <div class="perr" id="pe_lname"></div>
+            </div>
+          </div>
+
+          <div class="pv-row">
+            <div class="pv-group">
+              <label>Phone Number *</label>
+              <input type="text" id="p_phone" placeholder="0300-1234567" autocomplete="off"/>
+              <span class="pv-icon" id="pi_phone"></span>
+              <div class="perr" id="pe_phone"></div>
+            </div>
+            <div class="pv-group">
+              <label>Email</label>
+              <input type="text" id="p_email" placeholder="name@email.com" autocomplete="off"/>
+              <span class="pv-icon" id="pi_email"></span>
+              <div class="perr" id="pe_email"></div>
+            </div>
+          </div>
+
+          <div class="pv-group" id="addrBlock">
+            <label>Delivery Address *</label>
+            <input type="text" id="p_addr" placeholder="House No, Street, Area"/>
+            <span class="pv-icon" id="pi_addr"></span>
+            <div class="perr" id="pe_addr"></div>
+          </div>
+
+          <div class="pv-row" id="cityBlock">
+            <div class="pv-group">
+              <label>City *</label>
+              <select id="p_city">
+                <option value="">-- Select City --</option>
+                <option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+                <option>Rawalpindi</option><option>Faisalabad</option><option>Multan</option>
+                <option>Peshawar</option><option>Quetta</option>
+              </select>
+              <div class="perr" id="pe_city"></div>
+            </div>
+            <div class="pv-group">
+              <label>Delivery Time</label>
+              <select id="p_time">
+                <option>ASAP (~30 min)</option>
+                <option>45 minutes</option>
+                <option>1 hour</option>
+                <option>Schedule for later</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pv-group">
+            <label>Special Instructions</label>
+            <textarea id="p_notes" placeholder="Extra spicy, no onions, ring doorbell..."></textarea>
+          </div>
+
+          <div class="f-nav">
+            <a href="meals.html" class="btn-back" style="line-height:1.4;text-align:center;">← Back to Menu</a>
+            <button class="btn-next" onclick="goStep(2)">Continue to Payment →</button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 2: Payment ═══ -->
+        <div class="f-sec" id="step2">
+          <div class="pv-group">
+            <label>Payment Method *</label>
+            <div class="method-grid">
+              <div class="m-card sel" id="mc_card"     onclick="selMethod('card')"><div class="mi">💳</div><div class="mn">Credit / Debit Card</div></div>
+              <div class="m-card"    id="mc_easy"      onclick="selMethod('easy')"><div class="mi">📱</div><div class="mn">Easypaisa</div></div>
+              <div class="m-card"    id="mc_jazz"      onclick="selMethod('jazz')"><div class="mi">💚</div><div class="mn">JazzCash</div></div>
+              <div class="m-card"    id="mc_cod"       onclick="selMethod('cod')"><div class="mi">💵</div><div class="mn">Cash on Delivery</div></div>
+              <div class="m-card"    id="mc_bank"      onclick="selMethod('bank')"><div class="mi">🏦</div><div class="mn">Bank Transfer</div></div>
+              <div class="m-card"    id="mc_wallet"    onclick="selMethod('wallet')"><div class="mi">👛</div><div class="mn">Digital Wallet</div></div>
+            </div>
+            <div class="perr" id="pe_method"></div>
+          </div>
+
+          <!-- Card panel -->
+          <div id="panel_card">
+            <div class="pv-group">
+              <label>Cardholder Name</label>
+              <input type="text" id="p_cname" placeholder="Name on card" autocomplete="off"/>
+              <span class="pv-icon" id="pi_cname"></span>
+              <div class="perr" id="pe_cname"></div>
+            </div>
+            <div class="pv-group">
+              <label>Card Number</label>
+              <div class="card-wrap">
+                <input type="text" id="p_cnum" maxlength="19" placeholder="0000  0000  0000  0000" oninput="fmtCard(this)"/>
+                <div class="card-badges"><span class="cb cb-v">VISA</span><span class="cb cb-m">MC</span></div>
+              </div>
+              <div class="perr" id="pe_cnum"></div>
+            </div>
+            <div class="pv-row">
+              <div class="pv-group">
+                <label>Expiry</label>
+                <input type="text" id="p_exp" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"/>
+                <div class="perr" id="pe_exp"></div>
+              </div>
+              <div class="pv-group">
+                <label>CVV</label>
+                <input type="password" id="p_cvv" placeholder="•••" maxlength="4"/>
+                <div class="perr" id="pe_cvv"></div>
+              </div>
+            </div>
+            <div class="sec-row">🔒 256-bit SSL encrypted. Your card info is safe.</div>
+          </div>
+
+          <!-- Easypaisa -->
+          <div id="panel_easy" style="display:none;">
+            <div class="wallet-panel">Send to Easypaisa: <strong>0300-1234567</strong> (Vinegar Restaurant)<br>Then enter your Transaction ID below.</div>
+            <div class="pv-group"><label>Easypaisa Number</label><input type="text" placeholder="03XX-XXXXXXX"/></div>
+            <div class="pv-group"><label>Transaction ID</label><input type="text" placeholder="Enter TID after payment"/></div>
+          </div>
+
+          <!-- JazzCash -->
+          <div id="panel_jazz" style="display:none;">
+            <div class="wallet-panel" style="background:#e8f5e9;">Send to JazzCash: <strong>0315-9876543</strong> (Vinegar Restaurant)<br>Enter your transaction reference below.</div>
+            <div class="pv-group"><label>JazzCash Number</label><input type="text" placeholder="03XX-XXXXXXX"/></div>
+            <div class="pv-group"><label>Transaction Reference</label><input type="text" placeholder="e.g. TXN123456789"/></div>
+          </div>
+
+          <!-- COD -->
+          <div id="panel_cod" style="display:none;">
+            <div class="cod-panel"><div style="font-size:2rem;margin-bottom:.5rem;">💵</div><strong>Cash on Delivery selected.</strong><br>Please keep the exact amount ready. A COD service charge of <strong>Rs. 50</strong> applies.</div>
+          </div>
+
+          <!-- Bank -->
+          <div id="panel_bank" style="display:none;">
+            <div class="wallet-panel"><strong>Bank Account</strong><br>Bank: Meezan Bank<br>Title: Vinegar Foods Pvt Ltd<br>Account: <strong>0123456789</strong><br>IBAN: PK36MEZN0001000123456789</div>
+            <div class="pv-group"><label>Payment Reference</label><input type="text" placeholder="e.g. REF-20240617"/></div>
+          </div>
+
+          <!-- Wallet -->
+          <div id="panel_wallet" style="display:none;">
+            <div class="wallet-panel">📲 Scan QR from your bank app or use Vinegar digital wallet balance.<br><strong>Balance: Rs. 0.00</strong></div>
+          </div>
+
+          <div class="f-nav">
+            <button class="btn-back" onclick="goStep(1)">← Back</button>
+            <button class="btn-next" onclick="goStep(3)">Review Order →</button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 3: Confirm ═══ -->
+        <div class="f-sec" id="step3">
+          <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--dark);margin-bottom:1rem;">Order Review</h3>
+          <div style="background:var(--light-gray);border-radius:10px;padding:1.25rem;margin-bottom:1.25rem;font-size:.88rem;line-height:1.9;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.5rem;">
+              <div><strong>Name:</strong> <span id="rv_name">–</span></div>
+              <div><strong>Phone:</strong> <span id="rv_phone">–</span></div>
+              <div><strong>Address:</strong> <span id="rv_addr">–</span></div>
+              <div><strong>City:</strong> <span id="rv_city">–</span></div>
+              <div><strong>Time:</strong> <span id="rv_time">–</span></div>
+              <div><strong>Payment:</strong> <span id="rv_method">–</span></div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e0ddd8;border-radius:10px;padding:1.25rem;margin-bottom:1.25rem;font-size:.88rem;">
+            <strong style="font-family:var(--font-display);">Items Ordered</strong>
+            <div style="margin-top:.75rem;">
+              <div class="oi"><span>Zinger Burger <span class="oi-qty">×1</span></span><span class="oi-price">Rs. 550</span></div>
+              <div class="oi"><span>Alfredo Pasta <span class="oi-qty">×1</span></span><span class="oi-price">Rs. 950</span></div>
+              <div class="oi"><span>Chocolate Milkshake <span class="oi-qty">×2</span></span><span class="oi-price">Rs. 800</span></div>
+            </div>
+            <div class="totals">
+              <div class="tr"><span>Subtotal</span><span>Rs. 2,300</span></div>
+              <div class="tr"><span>Delivery</span><span>Rs. 100</span></div>
+              <div class="tr"><span>Tax (5%)</span><span>Rs. 115</span></div>
+              <div class="tr grand"><span>Total</span><span class="gp">Rs. 2,515</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:.6rem;font-size:.84rem;color:var(--gray);margin-bottom:1.5rem;align-items:flex-start;">
+            <input type="checkbox" id="p_terms" style="margin-top:3px;width:auto;accent-color:var(--red);"/>
+            <label for="p_terms">I agree to the <a href="#" style="color:var(--red);">Terms &amp; Conditions</a> and confirm all details are correct.</label>
+          </div>
+          <div class="perr" id="pe_terms"></div>
+          <div class="f-nav">
+            <button class="btn-back" onclick="goStep(2)">← Back</button>
+            <button class="btn-next" style="background:var(--gold);border-color:var(--gold);color:var(--dark);" onclick="placeOrder()">✅ Place Order &amp; Pay</button>
+          </div>
+        </div>
+
+        <!-- ═══ SUCCESS ═══ -->
+        <div class="f-sec" id="step4">
+          <div class="success-screen">
+            <div class="si">🎉</div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for ordering from <strong>Vinegar Restaurant</strong>.</p>
+            <p>Your food is being prepared right now.</p>
+            <div class="order-id" id="orderId">Order #VR-000000</div>
+            <p style="font-size:.85rem;">Estimated delivery: <strong>30–40 minutes</strong></p>
+            <div class="s-actions">
+              <a href="index.html" class="btn-outline">← Back to Home</a>
+              <a href="meals.html" class="btn-primary">Order Again</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ RIGHT: SUMMARY ══ -->
+    <div class="order-summary">
+      <h3>🛒 Your Order</h3>
+      <div class="oi"><span class="oi-name">Zinger Burger <span class="oi-qty">×1</span></span><span class="oi-price">Rs. 550</span></div>
+      <div class="oi"><span class="oi-name">Alfredo Pasta <span class="oi-qty">×1</span></span><span class="oi-price">Rs. 950</span></div>
+      <div class="oi"><span class="oi-name">Chocolate Milkshake <span class="oi-qty">×2</span></span><span class="oi-price">Rs. 800</span></div>
+      <div class="totals">
+        <div class="tr"><span>Subtotal</span><span>Rs. 2,300</span></div>
+        <div class="tr"><span>Delivery</span><span>Rs. 100</span></div>
+        <div class="tr"><span>Tax (5%)</span><span>Rs. 115</span></div>
+        <div class="tr grand"><span>Grand Total</span><span class="gp">Rs. 2,515</span></div>
+      </div>
+      <div class="promo-row">
+        <input type="text" id="promoIn" placeholder="Promo code (VINEGAR10)"/>
+        <button class="promo-btn" onclick="applyPromo()">Apply</button>
+      </div>
+      <div id="promoMsg" style="font-size:.79rem;margin-top:.4rem;"></div>
+      <div style="margin-top:1.5rem;font-size:.76rem;color:var(--gray);line-height:1.8;">
+        <div>🔒 256-bit SSL Secure Payment</div>
+        <div>📞 Support: +92-300-1234567</div>
+        <div>🕐 Delivery: 30–45 min</div>
+        <div style="margin-top:.75rem;display:flex;gap:5px;flex-wrap:wrap;">
+          <span style="background:#1a1f71;color:#fff;padding:2px 7px;border-radius:3px;font-size:.65rem;font-weight:700;">VISA</span>
+          <span style="background:#eb001b;color:#fff;padding:2px 7px;border-radius:3px;font-size:.65rem;font-weight:700;">MasterCard</span>
+          <span style="background:#00a651;color:#fff;padding:2px 7px;border-radius:3px;font-size:.65rem;font-weight:700;">Easypaisa</span>
+          <span style="background:#e4002b;color:#fff;padding:2px 7px;border-radius:3px;font-size:.65rem;font-weight:700;">JazzCash</span>
+          <span style="background:#444;color:#fff;padding:2px 7px;border-radius:3px;font-size:.65rem;font-weight:700;">COD</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- .pay-wrapper -->
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-brand">🍽 Vinegar</div><p>A modern dining experience with timeless flavors.</p></div>
+      <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="meals.html">Meals</a></li><li><a href="payment.html">Order & Pay</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="catering.html">Catering</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📍 123 Food Street, Karachi</p><p>📞 +92-300-1234567</p><p>✉️ info@vinegar.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Vinegar Food Restaurant. All rights reserved. | <a href="sitemap.html">Sitemap</a></p></div>
+  </footer>
+
+<script>
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+/* ─── State ─── */
+let curStep = 1;
+let delivType = 'delivery';
+let selPay = 'card';
+const methodLabels = {card:'Credit/Debit Card',easy:'Easypaisa',jazz:'JazzCash',cod:'Cash on Delivery',bank:'Bank Transfer',wallet:'Digital Wallet'};
+
+/* ─── Helpers ─── */
+function pErr(id,msg){ const e=document.getElementById(id);if(e){e.textContent=msg;e.classList.add('show');} }
+function pHide(id){ const e=document.getElementById(id);if(e)e.classList.remove('show'); }
+function pOk(inpId,iconId){
+  const i=document.getElementById(inpId);if(i){i.classList.remove('perror');i.classList.add('pvalid');}
+  const ic=document.getElementById(iconId);if(ic)ic.textContent='✅';
+}
+function pBad(inpId,errId,msg,iconId){
+  const i=document.getElementById(inpId);if(i){i.classList.add('perror');i.classList.remove('pvalid');}
+  pErr(errId,msg);
+  const ic=document.getElementById(iconId);if(ic)ic.textContent='❌';
+}
+
+/* ─── Validators ─── */
+function vFname(){
+  const v=document.getElementById('p_fname').value.trim();
+  if(!v){pBad('p_fname','pe_fname','❌ First name is required.','pi_fname');return false;}
+  if(/\d/.test(v)){pBad('p_fname','pe_fname','❌ First name cannot contain numbers. Letters only!','pi_fname');return false;}
+  if(!/^[A-Za-z\s\-\']{2,40}$/.test(v)){pBad('p_fname','pe_fname','❌ Enter a valid first name (letters only, 2–40 chars).','pi_fname');return false;}
+  pHide('pe_fname');pOk('p_fname','pi_fname');return true;
+}
+function vLname(){
+  const v=document.getElementById('p_lname').value.trim();
+  if(!v){pBad('p_lname','pe_lname','❌ Last name is required.','pi_lname');return false;}
+  if(/\d/.test(v)){pBad('p_lname','pe_lname','❌ Last name cannot contain numbers. Letters only!','pi_lname');return false;}
+  if(!/^[A-Za-z\s\-\']{2,40}$/.test(v)){pBad('p_lname','pe_lname','❌ Enter a valid last name (letters only).','pi_lname');return false;}
+  pHide('pe_lname');pOk('p_lname','pi_lname');return true;
+}
+function vPhone(){
+  const v=document.getElementById('p_phone').value.trim();
+  if(!v){pBad('p_phone','pe_phone','❌ Phone number is required.','pi_phone');return false;}
+  if(/[a-zA-Z]/.test(v)){pBad('p_phone','pe_phone','❌ Phone cannot have letters. Numbers only! e.g. 0300-1234567','pi_phone');return false;}
+  const d=v.replace(/[\s\-\+\(\)]/g,'');
+  if(!/^\d+$/.test(d)||d.length<10||d.length>13){pBad('p_phone','pe_phone','❌ Enter valid phone number (10–13 digits).','pi_phone');return false;}
+  pHide('pe_phone');pOk('p_phone','pi_phone');return true;
+}
+function vEmail(){
+  const v=document.getElementById('p_email').value.trim();
+  if(!v) return true; // optional
+  if(/^\d+$/.test(v)){pBad('p_email','pe_email','❌ That is a number, not an email. Format: name@email.com','pi_email');return false;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){pBad('p_email','pe_email','❌ Invalid email. Use format: name@domain.com','pi_email');return false;}
+  pHide('pe_email');pOk('p_email','pi_email');return true;
+}
+function vAddr(){
+  if(delivType==='pickup') return true;
+  const v=document.getElementById('p_addr').value.trim();
+  if(!v){pBad('p_addr','pe_addr','❌ Delivery address is required.','pi_addr');return false;}
+  if(v.length<5){pBad('p_addr','pe_addr','❌ Please enter a complete address.','pi_addr');return false;}
+  pHide('pe_addr');pOk('p_addr','pi_addr');return true;
+}
+function vCity(){
+  if(delivType==='pickup') return true;
+  const v=document.getElementById('p_city').value;
+  if(!v){pErr('pe_city','❌ Please select your city.');return false;}
+  pHide('pe_city');return true;
+}
+function vCardName(){
+  if(selPay!=='card') return true;
+  const v=document.getElementById('p_cname').value.trim();
+  if(!v){pBad('p_cname','pe_cname','❌ Cardholder name is required.','pi_cname');return false;}
+  if(/\d/.test(v)){pBad('p_cname','pe_cname','❌ Cardholder name cannot contain numbers.','pi_cname');return false;}
+  pHide('pe_cname');pOk('p_cname','pi_cname');return true;
+}
+function vCardNum(){
+  if(selPay!=='card') return true;
+  const v=document.getElementById('p_cnum').value.replace(/\s/g,'');
+  if(!v){pErr('pe_cnum','❌ Card number is required.');return false;}
+  if(!/^\d{16}$/.test(v)){pErr('pe_cnum','❌ Card number must be 16 digits.');return false;}
+  pHide('pe_cnum');return true;
+}
+function vExp(){
+  if(selPay!=='card') return true;
+  const v=document.getElementById('p_exp').value.replace(/\s/g,'');
+  if(!v){pErr('pe_exp','❌ Expiry date required.');return false;}
+  if(!/^\d{2}\/\d{2}$/.test(v)){pErr('pe_exp','❌ Format must be MM/YY.');return false;}
+  pHide('pe_exp');return true;
+}
+function vCvv(){
+  if(selPay!=='card') return true;
+  const v=document.getElementById('p_cvv').value;
+  if(!v){pErr('pe_cvv','❌ CVV is required.');return false;}
+  if(!/^\d{3,4}$/.test(v)){pErr('pe_cvv','❌ CVV must be 3–4 digits.');return false;}
+  pHide('pe_cvv');return true;
+}
+
+/* ─── Live validation ─── */
+['p_fname','p_lname'].forEach(id=>{
+  document.getElementById(id).addEventListener('blur',id==='p_fname'?vFname:vLname);
+  document.getElementById(id).addEventListener('input',function(){
+    this.classList.remove('perror','pvalid');
+    const k=id.replace('p_','');
+    pHide('pe_'+k);
+    const ic=document.getElementById('pi_'+k);if(ic)ic.textContent='';
+  });
+});
+document.getElementById('p_phone').addEventListener('blur',vPhone);
+document.getElementById('p_email').addEventListener('blur',vEmail);
+document.getElementById('p_addr').addEventListener('blur',vAddr);
+
+/* ─── Delivery toggle ─── */
+function setDelivery(t){
+  delivType=t;
+  document.getElementById('dBtn').classList.toggle('active',t==='delivery');
+  document.getElementById('pBtn').classList.toggle('active',t==='pickup');
+  document.getElementById('addrBlock').style.display=t==='delivery'?'':'none';
+  document.getElementById('cityBlock').style.display=t==='delivery'?'':'none';
+}
+
+/* ─── Payment method ─── */
+const mIds=['card','easy','jazz','cod','bank','wallet'];
+function selMethod(m){
+  selPay=m;
+  mIds.forEach(id=>{
+    document.getElementById('mc_'+id).classList.toggle('sel',id===m);
+    document.getElementById('panel_'+id).style.display=id===m?'':'none';
+  });
+  pHide('pe_method');
+}
+
+/* ─── Step navigation ─── */
+function goStep(n){
+  if(n===2){ if(![vFname(),vLname(),vPhone(),vEmail(),vAddr(),vCity()].every(Boolean)){scrollToFirstErr();return;} }
+  if(n===3){ if(![vCardName(),vCardNum(),vExp(),vCvv()].every(Boolean)){scrollToFirstErr();return;} populateReview(); }
+
+  document.getElementById('step'+curStep).classList.remove('active');
+  document.getElementById('tab'+curStep).classList.remove('active');
+  curStep=n;
+  if(curStep<=3){document.getElementById('step'+curStep).classList.add('active');document.getElementById('tab'+curStep).classList.add('active');}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function scrollToFirstErr(){
+  const fe=document.querySelector('.perr.show');
+  if(fe)fe.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ─── Review ─── */
+function populateReview(){
+  const fn=document.getElementById('p_fname').value.trim();
+  const ln=document.getElementById('p_lname').value.trim();
+  document.getElementById('rv_name').textContent=(fn+' '+ln).trim()||'–';
+  document.getElementById('rv_phone').textContent=document.getElementById('p_phone').value.trim()||'–';
+  document.getElementById('rv_addr').textContent=delivType==='pickup'?'Self Pickup':(document.getElementById('p_addr').value.trim()||'–');
+  document.getElementById('rv_city').textContent=delivType==='pickup'?'N/A':(document.getElementById('p_city').value||'–');
+  document.getElementById('rv_time').textContent=document.getElementById('p_time').value;
+  document.getElementById('rv_method').textContent=methodLabels[selPay];
+}
+
+/* ─── Place order ─── */
+function placeOrder(){
+  if(!document.getElementById('p_terms').checked){pErr('pe_terms','❌ Please agree to the Terms & Conditions.');return;}
+  pHide('pe_terms');
+  const oid='VR-'+Math.floor(100000+Math.random()*900000);
+  document.getElementById('orderId').textContent='Order #'+oid;
+  document.getElementById('step3').classList.remove('active');
+  document.getElementById('tab3').classList.remove('active');
+  document.getElementById('step4').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ─── Promo ─── */
+function applyPromo(){
+  const c=document.getElementById('promoIn').value.trim().toUpperCase();
+  const m=document.getElementById('promoMsg');
+  const v={VINEGAR10:'10% discount applied! 🎉',WELCOME50:'Rs. 50 off applied! 🎉',NEWUSER:'Rs. 100 new user discount! 🎉'};
+  if(v[c]){m.textContent='✅ '+v[c];m.style.color='#27ae60';}
+  else if(!c){m.textContent='Enter a promo code first.';m.style.color='var(--red)';}
+  else{m.textContent='❌ Invalid code. Try: VINEGAR10';m.style.color='var(--red)';}
+}
+
+/* ─── Card formatting ─── */
+function fmtCard(i){let v=i.value.replace(/\D/g,'').substring(0,16);i.value=v.replace(/(.{4})/g,'$1  ').trim();}
+function fmtExp(i){let v=i.value.replace(/\D/g,'').substring(0,4);if(v.length>=3)v=v.substring(0,2)+'/'+v.substring(2);i.value=v;}
+</script>
+</body>
+</html>

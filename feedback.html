@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feedback – Vinegar Food Restaurant</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Validation Styles ── */
+    .form-group { position: relative; margin-bottom: 1.5rem; }
+    .form-group input.error,
+    .form-group textarea.error,
+    .form-group select.error { border-color: #e74c3c !important; background:#fff8f8; }
+    .form-group input.valid,
+    .form-group textarea.valid,
+    .form-group select.valid { border-color: #27ae60 !important; background:#f8fff8; }
+    .err-msg {
+      display: none; color: #e74c3c; font-size: 0.78rem;
+      font-weight: 600; margin-top: 5px; padding: 4px 8px;
+      background: #fff0f0; border-radius: 4px; border-left: 3px solid #e74c3c;
+    }
+    .err-msg.show { display: block; }
+    .ok-msg {
+      display: none; color: #27ae60; font-size: 0.78rem;
+      font-weight: 600; margin-top: 5px;
+    }
+    .ok-msg.show { display: block; }
+    .field-icon {
+      position: absolute; right: 14px; top: 42px;
+      font-size: 1rem; pointer-events: none;
+    }
+    /* Rating stars */
+    .star-group { display: flex; gap: 6px; margin-top: 6px; }
+    .star { font-size: 1.8rem; cursor: pointer; color: #ddd; transition: color .2s; }
+    .star.active, .star:hover { color: var(--gold); }
+    /* Success banner */
+    .success-banner {
+      display: none; background: linear-gradient(135deg,#1e7e34,#27ae60);
+      color: #fff; padding: 2rem 2.5rem; border-radius: 12px;
+      text-align: center; margin-top: 1.5rem;
+    }
+    .success-banner .s-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+    .success-banner h3 { font-family: 'Playfair Display',serif; font-size: 1.5rem; margin-bottom: .4rem; }
+    .success-banner p { font-size: .9rem; opacity: .9; }
+    /* char counter */
+    .char-counter { font-size: .75rem; color: var(--gray); text-align: right; margin-top: 3px; }
+    .char-counter.warn { color: var(--red); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">🍽 Vinegar</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="meals.html">Meals</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="awards.html">Awards</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="feedback.html" class="active">Feedback</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <div class="page-hero">
+    <span class="eyebrow">Your Voice Matters</span>
+    <h1>Share Your Feedback</h1>
+    <p>Suggestions, queries, or complaints — we listen to all</p>
+  </div>
+
+  <div class="feedback-form" style="padding-top:4rem;">
+    <h2>Feedback Form</h2>
+    <p>Help us serve you better by sharing your experience at Vinegar Food Restaurant.</p>
+
+    <form id="feedbackForm" novalidate>
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="fb_name" placeholder="Enter your full name (letters only)" autocomplete="off"/>
+        <span class="field-icon" id="fi_name"></span>
+        <div class="err-msg" id="e_name"></div>
+        <div class="ok-msg" id="ok_name">✔ Looks good!</div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="text" id="fb_email" placeholder="Enter your email address (e.g. name@email.com)" autocomplete="off"/>
+        <span class="field-icon" id="fi_email"></span>
+        <div class="err-msg" id="e_email"></div>
+        <div class="ok-msg" id="ok_email">✔ Valid email!</div>
+      </div>
+
+      <!-- Phone (optional) -->
+      <div class="form-group">
+        <label>Phone Number <span style="color:var(--gray);font-weight:400">(Optional)</span></label>
+        <input type="text" id="fb_phone" placeholder="e.g. 0300-1234567 (numbers only)" autocomplete="off"/>
+        <span class="field-icon" id="fi_phone"></span>
+        <div class="err-msg" id="e_phone"></div>
+      </div>
+
+      <!-- Branch -->
+      <div class="form-group">
+        <label>Branch Visited *</label>
+        <select id="fb_branch">
+          <option value="">-- Select a branch --</option>
+          <option>Karachi – Main Branch</option>
+          <option>Lahore – Defence Branch</option>
+          <option>Islamabad – F-7 Branch</option>
+          <option>Other</option>
+        </select>
+        <div class="err-msg" id="e_branch"></div>
+      </div>
+
+      <!-- Feedback Type -->
+      <div class="form-group">
+        <label>Type of Feedback *</label>
+        <select id="fb_type">
+          <option value="">-- Select feedback type --</option>
+          <option>Suggestion</option>
+          <option>Complaint</option>
+          <option>Query</option>
+          <option>Compliment</option>
+        </select>
+        <div class="err-msg" id="e_type"></div>
+      </div>
+
+      <!-- Rating -->
+      <div class="form-group">
+        <label>Overall Rating *</label>
+        <div class="star-group" id="starGroup">
+          <span class="star" data-val="1" onclick="setRating(1)">★</span>
+          <span class="star" data-val="2" onclick="setRating(2)">★</span>
+          <span class="star" data-val="3" onclick="setRating(3)">★</span>
+          <span class="star" data-val="4" onclick="setRating(4)">★</span>
+          <span class="star" data-val="5" onclick="setRating(5)">★</span>
+        </div>
+        <div class="err-msg" id="e_rating"></div>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group">
+        <label>Your Message *</label>
+        <textarea id="fb_msg" maxlength="500" placeholder="Please describe your feedback in detail... (minimum 20 characters)" oninput="updateCounter()"></textarea>
+        <div class="char-counter" id="charCounter">0 / 500 characters</div>
+        <span class="field-icon" id="fi_msg"></span>
+        <div class="err-msg" id="e_msg"></div>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="submitFeedback()">Submit Feedback ✉</button>
+    </form>
+
+    <!-- Success Banner -->
+    <div class="success-banner" id="successBanner">
+      <div class="s-icon">🎉</div>
+      <h3>Thank You for Your Feedback!</h3>
+      <p>We have received your message and will get back to you within 24 hours at your email address.</p>
+      <p style="margin-top:.75rem;font-size:.82rem;">Reference: <strong id="fbRef"></strong></p>
+    </div>
+  </div>
+
+  <footer class="footer" style="margin-top:5rem;">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="nav-brand">🍽 Vinegar</div><p>A modern dining experience with timeless flavors.</p></div>
+      <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="meals.html">Meals</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="sitemap.html">Sitemap</a></li></ul></div>
+      <div class="footer-links"><h4>Services</h4><ul><li><a href="catering.html">Catering</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-contact"><h4>Contact</h4><p>📍 123 Food Street, Karachi</p><p>📞 +92-300-1234567</p><p>✉️ info@vinegar.com</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Vinegar Food Restaurant. All rights reserved. | <a href="sitemap.html">Sitemap</a></p></div>
+  </footer>
+
+<script>
+/* ───── helpers ───── */
+function toggleMenu(){ document.getElementById('navLinks').classList.toggle('open'); }
+
+let ratingVal = 0;
+
+function setRating(n){
+  ratingVal = n;
+  document.querySelectorAll('.star').forEach((s,i)=>{
+    s.classList.toggle('active', i < n);
+  });
+  hideErr('e_rating');
+}
+
+function updateCounter(){
+  const ta = document.getElementById('fb_msg');
+  const len = ta.value.length;
+  const el = document.getElementById('charCounter');
+  el.textContent = len + ' / 500 characters';
+  el.classList.toggle('warn', len > 450);
+}
+
+/* ── show/hide helpers ── */
+function showErr(id, msg){ const e=document.getElementById(id); e.textContent=msg; e.classList.add('show'); }
+function hideErr(id){ const e=document.getElementById(id); e.classList.remove('show'); }
+function markOk(inputId, okId, iconId){
+  document.getElementById(inputId).classList.remove('error'); document.getElementById(inputId).classList.add('valid');
+  if(okId){ document.getElementById(okId).classList.add('show'); }
+  if(iconId){ document.getElementById(iconId).textContent='✅'; }
+}
+function markBad(inputId, errId, msg, iconId){
+  document.getElementById(inputId).classList.add('error'); document.getElementById(inputId).classList.remove('valid');
+  document.getElementById(errId).classList.remove('show');
+  if(okId){ const ok=document.getElementById(okId.replace('e_','ok_')); if(ok) ok.classList.remove('show'); }
+  showErr(errId, msg);
+  if(iconId){ document.getElementById(iconId).textContent='❌'; }
+}
+
+/* ── Individual validators ── */
+function validateName(){
+  const v = document.getElementById('fb_name').value.trim();
+  const onlyLetters = /^[A-Za-z\s\.\-\']{2,60}$/.test(v);
+  const hasNum = /\d/.test(v);
+  if(v===''){  markBad('fb_name','e_name','❌ Full name is required.','fi_name'); return false; }
+  if(hasNum){  markBad('fb_name','e_name','❌ Name cannot contain numbers. Please enter letters only.','fi_name'); return false; }
+  if(!onlyLetters){ markBad('fb_name','e_name','❌ Name must be 2–60 letters (no special characters or numbers).','fi_name'); return false; }
+  hideErr('e_name'); markOk('fb_name','ok_name','fi_name'); return true;
+}
+
+function validateEmail(){
+  const v = document.getElementById('fb_email').value.trim();
+  const isNum = /^\d+$/.test(v.replace(/[@.\-]/g,''));
+  const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if(v===''){  markBad('fb_email','e_email','❌ Email address is required.','fi_email'); return false; }
+  if(isNum){   markBad('fb_email','e_email','❌ That looks like a number, not an email. Example: name@email.com','fi_email'); return false; }
+  if(!emailReg.test(v)){ markBad('fb_email','e_email','❌ Invalid email. Must be in format: name@domain.com','fi_email'); return false; }
+  hideErr('e_email'); markOk('fb_email','ok_email','fi_email'); return true;
+}
+
+function validatePhone(){
+  const v = document.getElementById('fb_phone').value.trim();
+  if(v==='') return true; // optional
+  const hasLetters = /[a-zA-Z]/.test(v);
+  const digitsOnly = v.replace(/[\s\-\+\(\)]/g,'');
+  if(hasLetters){ markBad('fb_phone','e_phone','❌ Phone number cannot contain letters. Numbers only please.','fi_phone'); return false; }
+  if(digitsOnly.length < 10 || digitsOnly.length > 13){ markBad('fb_phone','e_phone','❌ Enter a valid phone number (10–13 digits, e.g. 0300-1234567).','fi_phone'); return false; }
+  hideErr('e_phone'); markOk('fb_phone',null,'fi_phone'); return true;
+}
+
+function validateBranch(){
+  const v = document.getElementById('fb_branch').value;
+  if(!v){ showErr('e_branch','❌ Please select the branch you visited.'); return false; }
+  hideErr('e_branch'); return true;
+}
+
+function validateType(){
+  const v = document.getElementById('fb_type').value;
+  if(!v){ showErr('e_type','❌ Please select a feedback type.'); return false; }
+  hideErr('e_type'); return true;
+}
+
+function validateRating(){
+  if(ratingVal===0){ showErr('e_rating','❌ Please give us a star rating (1–5).'); return false; }
+  hideErr('e_rating'); return true;
+}
+
+function validateMsg(){
+  const v = document.getElementById('fb_msg').value.trim();
+  if(v===''){ markBad('fb_msg','e_msg','❌ Message is required.','fi_msg'); return false; }
+  if(v.length < 20){ markBad('fb_msg','e_msg','❌ Message too short. Please write at least 20 characters.','fi_msg'); return false; }
+  hideErr('e_msg'); markOk('fb_msg',null,'fi_msg'); return true;
+}
+
+/* ── Live validation on blur ── */
+document.getElementById('fb_name').addEventListener('blur', validateName);
+document.getElementById('fb_email').addEventListener('blur', validateEmail);
+document.getElementById('fb_phone').addEventListener('blur', validatePhone);
+document.getElementById('fb_branch').addEventListener('change', validateBranch);
+document.getElementById('fb_type').addEventListener('change', validateType);
+document.getElementById('fb_msg').addEventListener('blur', validateMsg);
+
+/* ── Clear error on input ── */
+['fb_name','fb_email','fb_phone'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', function(){
+    this.classList.remove('error','valid');
+    const base = id.replace('fb_','');
+    hideErr('e_'+base);
+    document.getElementById('ok_'+base) && document.getElementById('ok_'+base).classList.remove('show');
+    const fi = document.getElementById('fi_'+base);
+    if(fi) fi.textContent='';
+  });
+});
+
+/* ── Submit ── */
+function submitFeedback(){
+  const ok = [validateName(), validateEmail(), validatePhone(), validateBranch(), validateType(), validateRating(), validateMsg()];
+  if(ok.every(Boolean)){
+    document.getElementById('feedbackForm').style.display='none';
+    const ref = 'FB-'+Math.floor(100000+Math.random()*900000);
+    document.getElementById('fbRef').textContent = ref;
+    document.getElementById('successBanner').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    // scroll to first error
+    const firstErr = document.querySelector('.err-msg.show');
+    if(firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+</script>
+</body>
+</html>
